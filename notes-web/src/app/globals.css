@@ -1,0 +1,65 @@
+﻿@import "tailwindcss";
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #111827;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.runoob-topbar {
+  background: #96b97d;
+  color: #fff;
+}
+
+.runoob-topbar a {
+  color: #fff;
+}
+
+.runoob-page-wrap {
+  max-width: 1060px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.runoob-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.runoob-disclaimer h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.runoob-disclaimer h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 26px;
+  margin-bottom: 10px;
+}
+
+.runoob-disclaimer p {
+  color: #374151;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.runoob-disclaimer ul {
+  list-style: disc;
+  margin: 8px 0 16px 18px;
+  color: #374151;
+}
+
+.runoob-footer {
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+}
