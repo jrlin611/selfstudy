@@ -1,0 +1,2252 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>C++</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="825553ed-5b3e-4bc9-9f15-a006e619b532" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">🗜️</span></div><h1 class="page-title" dir="auto">C++</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-file"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/attachment_gray.svg" style="width:14px;height:14px;display:block"/></span>Course Link</th><td><span style="margin-inline-end:6px"><a href="https://www.youtube.com/watch?v=KG4hjVDw-p8&amp;list=PL0gIV7t6l2iIsR55zsSgeiOw9Bd_IUTbY&amp;index=2">https://www.youtube.com/watch?v=KG4hjVDw-p8&amp;list=PL0gIV7t6l2iIsR55zsSgeiOw9Bd_IUTbY&amp;index=2</a></span></td></tr><tr class="property-row property-row-date"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/calendar_gray.svg" style="width:14px;height:14px;display:block"/></span>Start Date</th><td><time>December 14, 2020</time></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Status 1</th><td><span class="selected-value select-value-color-green">Complete</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>checkbox</th><td><div class="checkbox checkbox-off"></div></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><ul id="4f069e5a-ba50-4996-b01c-cf1ea22b4e71" class="toggle"><li><details open=""><summary>Compilation</summary><div style="display:contents" dir="ltr"><figure id="a1e6b34d-56b4-44c5-964a-e14516fa1540"><a href="https://www.youtube.com/watch?v=qaGzc56Rekg" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">What are header files in C++ ( PROGRAMMING TUTORIAL for beginners)</div><div class="bookmark-description">C++ header files are files that usually have .h extensions and they contain declarations of variables, functions... The implementation of those functions goe...</div></div><div class="bookmark-href"><img src="https://www.youtube.com/s/desktop/bc7edae9/img/favicon.ico" class="icon bookmark-icon"/>https://www.youtube.com/watch?v=qaGzc56Rekg</div></div><img src="https://i.ytimg.com/vi/qaGzc56Rekg/hqdefault.jpg" class="bookmark-image"/></a></figure></div><div style="display:contents" dir="auto"><ul id="cf0641ad-47dd-4ca8-abdc-e029e7163e24" class="toggle"><li><details open=""><summary>header file: .h file </summary><div style="display:contents" dir="auto"><ul id="e89cf0e4-6d7f-4b94-bede-44eb701d4fd2" class="bulleted-list"><li style="list-style-type:disc">include the decoration of functions</li></ul></div><div style="display:contents" dir="auto"><ul id="d056f1a7-4ed4-49fe-83b5-0bf61e9b1aa6" class="bulleted-list"><li style="list-style-type:disc">program: don’t include the same header file repeatedly in a single cpp file </li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="269f4483-f3e5-4145-87ef-3f564a454813" class="toggle"><li><details open=""><summary>Implementation file: cpp file</summary><div style="display:contents" dir="auto"><ul id="8136234e-68f5-4d8a-8b23-c266b8bc3c0b" class="bulleted-list"><li style="list-style-type:disc">include details of the function </li></ul></div><div style="display:contents" dir="auto"><ul id="291125e5-1bc8-4ff4-ae43-054eb2bd1d50" class="bulleted-list"><li style="list-style-type:disc">include “header.h” the header file you defined before into inside implementation file</li></ul></div><div style="display:contents" dir="auto"><ul id="0d0c784d-ce1f-4938-9b51-6cd3f27a5149" class="bulleted-list"><li style="list-style-type:disc">in the implementation file, we still need to include system header file which has already been included in the main.cpp<div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="b32619bb-8b81-47ce-a538-806e179b5446" class="code code-wrap"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">// file.cpp
+#include &quot;system_header.h&quot;
+
+// Code that uses declarations from system_header.h</code></pre></div><div style="display:contents" dir="auto"><pre id="be47de38-f4e5-4130-bf29-2d3587127782" class="code code-wrap"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">// main.cpp
+#include &quot;system_header.h&quot;</code></pre></div></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="5e95e43d-6c37-4007-b25a-889a38dbaf8b" class="toggle"><li><details open=""><summary>Recap of C I</summary><div style="display:contents" dir="auto"><ul id="63801c52-424c-4164-b545-9f8a1e43a392" class="bulleted-list"><li style="list-style-type:disc">basic type: int, chart, float, double, void(no type), const (constant type in C99 standard)</li></ul></div><div style="display:contents" dir="auto"><ul id="033e7fe5-7252-4e66-b85c-34821b7d07cf" class="bulleted-list"><li style="list-style-type:disc">statement: the smallest unit of command, indicated with “;”. Compound statement: a group of small statements enclosed by “{ }”</li></ul></div><div style="display:contents" dir="auto"><ul id="30ea8a29-5a1d-4b16-8991-9218c4c32802" class="bulleted-list"><li style="list-style-type:disc">  Control constructs<div style="display:contents" dir="auto"><ul id="f6619af1-ab6d-46fe-9672-041b6f147f72" class="toggle"><li><details open=""><summary>if-else; switch </summary><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="b4cf5e30-cd23-4def-9257-55bba30c081e" class="code code-wrap"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">if (a&gt;b)
+	x=x+1;
+else{
+	x = 2;
+	y=x*3;
+}
+
+switch (i){
+	case 1: x=5;
+					break;
+	case 2: x= 10;
+	default: x= 15;
+}
+</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="c613639a-1903-4c8f-9f9d-deef33f4249f" class="toggle"><li><details open=""><summary>for while do while</summary><div style="display:contents" dir="auto"><pre id="37235e7a-647d-4896-b29e-218b5fe1f144" class="code code-wrap"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">for (i=0; i&lt;5; ++i){
+	int j=i*i;
+	sum += j;
+}
+
+while (n){
+	sum += n;
+	if (sum &gt; 20)
+		break;
+	--n;
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="08cb166d-46a8-4726-8ec3-89fe6d2f76f2" class="toggle"><li><details open=""><summary>jump statement: goto (should be ignored), continue, break, return</summary><div style="display:contents" dir="auto"><pre id="8a50803f-7bd9-4eff-9a81-9d50fbe970d2" class="code code-wrap"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">int f(int x, int y)
+{
+	return x+y
+}</code></pre></div></details></li></ul></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="67b9d9ee-47bd-4e0c-938d-e643b1dc7576" class="toggle"><li><details open=""><summary>Recap of C II </summary><div style="display:contents" dir="auto"><ul id="2f73edf6-ebd6-4ae6-983d-a0b9fad63a5c" class="toggle"><li><details open=""><summary>Array</summary><div style="display:contents" dir="auto"><ul id="8680a51d-88d0-4b75-ab9a-f99c13791d89" class="bulleted-list"><li style="list-style-type:disc">all elements in the array should have the same type</li></ul></div><div style="display:contents" dir="auto"><ul id="c747f33a-38d7-4e51-8f02-457dfbc4985f" class="bulleted-list"><li style="list-style-type:disc">int name[num] # num is the size of the array </li></ul></div><div style="display:contents" dir="auto"><pre id="ed5a3ecb-fb92-497e-911d-19496218c8d2" class="code code-wrap"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">int name[5]  // create an array with five elements
+int name[] = {1, 2, 3} 
+//didn&#x27;t specify the size of the array, but C will find out that by itself
+// access an array, index from 0 
+int first = name[0]
+//multidimensional arrays
+int mat[3][4]
+
+for (i = 0; i&lt;3; ++i){
+	for (j=0; j&lt;4; j++)
+		mat[i][j] = i +j;
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="980941bd-d3d2-47c8-b0a9-6f2a1c0280f2" class="toggle"><li><details open=""><summary>Structure: a container that can hold data of different types</summary><div style="display:contents" dir="auto"><ul id="52529df9-5631-49b8-9d67-b3c818633c34" class="bulleted-list"><li style="list-style-type:disc">declare structures<div style="display:contents" dir="auto"><pre id="cd0bb871-4fb1-476f-8b7d-05aeb696b2b5" class="code code-wrap"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">// declare structures
+
+struct Complex{
+	double re;
+	double I&#x27;m;
+} c;
+// c is the variable of struct Complex type
+
+typedef struct _Books{
+	char title[50];
+	char author[50];
+	int book_id;
+} Books;
+// Books is an alias for struct _Books</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="d342158e-566f-4863-a087-ca2cf50f7fd4" class="bulleted-list"><li style="list-style-type:disc">Initialize structures<div style="display:contents" dir="auto"><pre id="7308326f-073b-4227-bbbc-bd610d099d9b" class="code code-wrap"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">struct Complex x = {2.0, 3.5};
+// can only initialize structures according to the sequence that you write 
+//while declaring the structures</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="de42ca19-3af3-49cd-b25c-8d3f29676361" class="bulleted-list"><li style="list-style-type:disc">Access structure memebers<div style="display:contents" dir="auto"><pre id="056bb485-45a3-4b01-881a-be8e6dd5d5cc" class="code code-wrap"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">struct Complex x = {2.0, 3.5};
+printf(x.re, x.im); // use dot to access elements
+
+Books book; // we can use Books directly because it is declared with typedef 
+book.book_id = 123;
+printf(book.book_id);</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="ec655e85-ea3a-4193-8df9-dffdc79fc9d1" class="toggle"><li><details open=""><summary>Unions: similar to the structure but different in the way that it allocates memory</summary><div style="display:contents" dir="auto"><ul id="ef4571e6-343c-4326-be2b-4db75132e48f" class="bulleted-list"><li style="list-style-type:disc">It is useful if you don’t know from all the datasets which one you will use however you know that you will certainly only use one at one time</li></ul></div><div style="display:contents" dir="auto"><ul id="831b911d-a029-4e1c-bb96-a168afe645a5" class="bulleted-list"><li style="list-style-type:disc">When you have three elements, it will only allocate the amount of memory for the longest elements. </li></ul></div><div style="display:contents" dir="auto"><ul id="01084f4a-48e1-413c-b6ad-2de6e47e4251" class="bulleted-list"><li style="list-style-type:disc">Therefore, only one element can be maintained each time. You can also only initialize one element at one time<div style="display:contents" dir="auto"><pre id="3cb95d88-38ea-450b-88ff-27f3de5a0c40" class="code code-wrap"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">typedef union _Packer {
+	int age;
+	char name;
+	double date;
+} Packer;
+// it will only allocate 8 bytes for double instead of 4+2+8 for int + char + double</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="c71d14b5-141e-4538-ab3f-1299756f6c1c" class="bulleted-list"><li style="list-style-type:disc">Initialize union type data<div style="display:contents" dir="auto"><pre id="512997f7-c7a0-4bb4-9b40-8c9cc9607079" class="code code-wrap"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">Packer p = {10}; 
+// you can only initialize the first element in this case cause only one
+// element can be maintained now</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="bc2e34c7-b8ab-43ab-98e9-efab9058e492" class="toggle"><li><details open=""><summary>Pointer: generated for managing address of data while coding operating systems </summary><div style="display:contents" dir="auto"><ul id="1185bc55-fc10-4579-8313-2b158d1e3ebc" class="bulleted-list"><li style="list-style-type:disc">pointer is a variable whose value is a memory address</li></ul></div><div style="display:contents" dir="auto"><ul id="510a4fb0-404c-4205-aa02-46f98bedf231" class="bulleted-list"><li style="list-style-type:disc">Type of pointers is determined by the type of its pointee<div style="display:contents" dir="auto"><pre id="5d5253c4-9b5a-40dc-b702-3b8a5c558664" class="code code-wrap"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">int *ip;
+double *dp;
+float *fp;
+char *cp;</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="b15ef04e-d26b-4af3-b260-17d72b3a6b7b" class="bulleted-list"><li style="list-style-type:disc">How to use a pointer<div style="display:contents" dir="auto"><pre id="f8080185-b648-41a1-a82d-1654724ba943" class="code code-wrap"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">int main(){
+	int i = 10;
+	int *ip;
+	ip = &amp;i;
+	printf(&quot;Address of variable: %p&quot;, &amp;i); //print the address of i
+	printf(&quot;Value of pointer %p&quot;, ip); // print the address
+	printf(&quot;Value of pointed: %d&quot;, *ip); // print value of i 
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="5959c581-d0a0-4dcb-8c1f-bebaf6a28a86" class="bulleted-list"><li style="list-style-type:disc">Pointer-Array Duality <div style="display:contents" dir="auto"><pre id="9fc913f3-a432-404a-94b3-3118cd162833" class="code code-wrap"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">int a[] = {1,2,3,4,5};
+int *p;
+
+p = a
+printf(&quot;a[0] = %d&quot;, *p);
+printf(&quot;a[1] = %d&quot;, *++p);
+
+// when you increment p, you are jumping 4 bytes for int type p </code></pre></div></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="cab12852-2303-4e6c-bc65-40564b12e09c" class="toggle"><li><details open=""><summary>Recap of C III  </summary><div style="display:contents" dir="auto"><ul id="676477f2-06fc-456f-b5ce-69a2df75338d" class="toggle"><li><details open=""><summary>Function</summary><div style="display:contents" dir="auto"><ul id="0b9c7191-53ae-45b9-a788-f76d3d9f282d" class="bulleted-list"><li style="list-style-type:disc">If function doesn’t return anything, the return type can be void. However, even though we don’t return anything, it suggests to return 0.<div style="display:contents" dir="auto"><pre id="e6fc1fbb-83c5-4776-b112-3495fe553c9d" class="code code-wrap"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">int funct(int x, int y){ 
+	return (x+y);  // formal parameters
+}
+
+int main(){
+	int a=0, b=6, z;
+	z = funct(a,b)   // a and b are actual parameters
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="87e09e89-5871-41c4-ac01-c95e3fad6ac9" class="bulleted-list"><li style="list-style-type:disc">functions use call by value mechanism for passing arguments, which means only the values are passed to the function. Therefore actual parameters a and b don’t share the same memory as the formal parameters x and y. </li></ul></div><div style="display:contents" dir="auto"><ul id="fb45406d-d460-4ac9-b3b1-b33abe9b60ff" class="bulleted-list"><li style="list-style-type:disc">enum {one, two, three, four, five} day;</li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="1125463a-ae65-404d-85d6-03fa0ad98c7f" class="bulleted-list"><li style="list-style-type:disc">Input / Output</li></ul></div><div style="display:contents" dir="auto"><ul id="71e1dee5-330c-4c3e-af66-068612c8be44" class="toggle"><li><details open=""><summary>open files</summary><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="c7efdaaf-3459-412e-a688-b3b36dedc6db" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;stdio.h&gt;
+
+int main() {
+	FILE = *fp = NULL;
+	int i;
+
+	fp = fopen(&quot;input.dat&quot;, &quot;r&quot;);
+	fscanf(fp, &quot;%d&quot;, &amp;i);
+	fclose(fp);
+
+	fp = fopen(&quot;output.data&quot;, &quot;w&quot;);
+	fprintf(fp, &quot;%d&quot;, i);
+	fclose(fp);
+
+	return 0;
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b30ee4a-841c-4f33-9b36-80251cc02f51" class="toggle"><li><details open=""><summary>headers</summary><div style="display:contents" dir="auto"><ul id="00f0272b-b056-4590-8c3a-5bd6bfd02890" class="bulleted-list"><li style="list-style-type:disc">include headers from system use #include &lt;&gt;</li></ul></div><div style="display:contents" dir="auto"><ul id="c0fda755-e428-4f3b-b5ab-f9abdda3c675" class="bulleted-list"><li style="list-style-type:disc">include headers written by yourself use #include “.h”</li></ul></div><div style="display:contents" dir="auto"><ul id="a3ab151f-890c-43f2-be04-d014e0a430d3" class="toggle"><li><details open=""><summary>some standard libraries: still exist in C++</summary><div style="display:contents" dir="auto"><ul id="9e0eaca5-87a0-49f9-869d-d6b0209b8855" class="bulleted-list"><li style="list-style-type:disc">studio.h: printf, scanf, fprintf, fscanf, sprintf, sscanf, feof ...</li></ul></div><div style="display:contents" dir="auto"><ul id="b4df6c9d-b887-46b8-956a-85d4e7389d38" class="bulleted-list"><li style="list-style-type:disc">stdlib.h: memory allocation, process controlm, searching sorting<div style="display:contents" dir="auto"><ul id="e0f5ed63-f790-421a-9d64-6a075c46c0ba" class="bulleted-list"><li style="list-style-type:circle">malloc, free, exit, abort, atoi, strtold, rand, bsearch, qsort </li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="6c03d600-c3e2-4774-8c78-ad695834d10d" class="bulleted-list"><li style="list-style-type:disc">string.h: strcat, strcpy, strcmp, strlen, strtok, memcpy, memove</li></ul></div><div style="display:contents" dir="auto"><ul id="86a7d2fc-1d83-452d-840b-5036df0c9078" class="bulleted-list"><li style="list-style-type:disc">math.h: cos, sin, tan, acos, asin, atan, exp, log, pow, sqrt</li></ul></div><div style="display:contents" dir="auto"><ul id="6b44e983-bdf3-4842-8a00-53e910d84cbe" class="bulleted-list"><li style="list-style-type:disc">errno.h: Macros for reporting and retrieving error conditions through error codes stored in static memory location called errno<div style="display:contents" dir="auto"><ul id="e4ce1b8a-7bb2-423a-ab7c-079bea41dacc" class="bulleted-list"><li style="list-style-type:circle">EDOM, ERANGE, EILSEQ</li></ul></div></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="6161d6c7-0cc4-4931-9f66-b337fc764115" class="toggle"><li><details open=""><summary>function + pointer: very complicated</summary><div style="display:contents" dir="auto"><p id="70b829e6-1948-451b-be17-ecb505eee42f" class="">refer to <a href="https://www.cprogramming.com/tutorial/function-pointers.html">https://www.cprogramming.com/tutorial/function-pointers.html</a></p></div><div style="display:contents" dir="auto"><pre id="fbf49666-d308-41ae-832a-d873d194db0b" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;stdio.h&gt;
+#include &lt;iostream&gt;
+
+struct GeoObject {
+	enum {CIR = 0, REC, TRG} gCode;
+	union {
+		struct Cir { double x, y, r;} c;
+		struct Rec { double x, y, w, h;} r;
+		struct Trg { double x, y, b, h; } t;
+	};
+};
+
+typedef void(*DrawFunc) (struct GeoObeject);
+
+void drawCir(struct GeoObject go) {
+	printf(&quot;Circle: (%lf, %lf, %lf) \n&quot;, go.c.x, go.c.y, go.c.r);
+}
+
+void drawRec(struct GeoObject go) {
+	printf(&quot;Rec: (%lf, %lf, %lf, %lf) \n&quot;, go.r.x, go.r.y, go.r.w, go.r.h);
+}
+
+void drawTrg(struct GeoObject go) {
+	printf(&quot;Triag: (%lf, %lf, %lf, %lf) \n&quot;, go.t.x, go.t.y, go.t.b, go.t.h);
+}
+
+DrawFunc DrawArray[] = {drawCir, drawRec, drawTrg};
+
+int main() {
+	struct GeoObject go;
+	go.gCode = CIR;
+	go.c.x = 2.3; go.c.y = 3.6;
+	go.c.r = 1.2;
+	DrawArray[go.gCode](go);
+	return 0; 
+}</code></pre></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="301d334c-b9cb-4ccc-a520-f520e18f9137" class="toggle"><li><details open=""><summary>Some practice</summary><div style="display:contents" dir="auto"><ul id="40fb5f1b-16eb-4981-8412-748279441ccb" class="toggle"><li><details open=""><summary>How to return an array from a function</summary><div style="display:contents" dir="auto"><ul id="a7b2a12f-95e4-49f8-8371-6b394508894f" class="bulleted-list"><li style="list-style-type:disc">You can not return an entire array from the function but you can return the pointer of the array<div style="display:contents" dir="auto"><pre id="609b212d-0356-4748-b1cc-b03a2a631edd" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;stdio.h&gt;
+#include &lt;iostream&gt;
+
+int * funct(int a) {
+	int r[] = { a, a + 1, a + 2 };
+	return r;
+}
+int main() {
+	std::cout &lt;&lt; *funct(1) &lt;&lt; std::endl;
+}
+//This will print the first element of array r: 1</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="59ce96fb-2f60-4ee6-957c-3efdc75347f3" class="toggle"><li><details open=""><summary>How to get the size of an array: how many elements in an array</summary><div style="display:contents" dir="auto"><pre id="e1bad7a5-6170-4ea9-b4cc-9edc9bd26bc3" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;stdio.h&gt;
+#include &lt;iostream&gt;
+
+int linear_search(int a) {
+	int r[] = { a, a + 1, a + 2 };
+	return sizeof(r)/sizeof(int);  // need to divide sizeof(int)
+}
+
+int main() {
+	std::cout &lt;&lt;  linear_search(1) &lt;&lt; std::endl;
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="f0434213-5f68-420d-9ea3-f509b5c76f54" class="toggle"><li><details open=""><summary>reverse a string </summary><div style="display:contents" dir="auto"><pre id="7db2e6aa-af08-430d-a937-aeac4d2de03d" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+	string a1= &quot;abde&quot;;
+	int len = a1.length()/2;
+	
+	for (int i = 0; i &lt; len; i++) {
+		cout &lt;&lt; a1[i] &lt;&lt; endl;
+		char value1 = a1[i];
+		char value2 = a1[a1.length()-1 - i];
+		a1[i] = value2;
+		a1[a1.length()-1 - i] = value1;
+	} 
+	cout &lt;&lt; a1 &lt;&lt; endl;
+	return 0;
+}</code></pre></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="82ac85b5-b549-4b0a-be95-402074a0534e"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Lecture for C++ starts from here</div></figure></div><div style="display:contents" dir="auto"><ul id="d350160e-03c5-44d9-9174-18336a05ef25" class="toggle"><li><details open=""><summary> Difference between C and C++ on basic operations</summary><div style="display:contents" dir="auto"><ul id="563b3927-de81-42f8-bdbf-27908738fe3d" class="toggle"><li><details open=""><summary>Program with IO and Loop </summary><div style="display:contents" dir="auto"><ul id="7208d1a4-3f86-434f-b3f9-852427f6b03f" class="bulleted-list"><li style="list-style-type:disc">in C++, the library used to print is &lt;iostream&gt; instead of &lt;stdio.h&gt; in C</li></ul></div><div style="display:contents" dir="auto"><ul id="13b11a2a-d043-4a36-a994-be42efe99ec6" class="bulleted-list"><li style="list-style-type:disc">It used stream control to print:<div style="display:contents" dir="auto"><pre id="673b2d62-796f-42de-b2a4-86d8eed6755a" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">std::cout&lt;&lt;; // here std is the name space to indicate standard library 
+std::cout&lt;&lt;std::endl; // endl corresponds to change line &#x27;\n&#x27; in C</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1a0e1193-c590-4c12-9de4-11a7076541cb" class="toggle"><li><details open=""><summary>I/O in c++: &lt;iostream&gt; instead of &lt;stdio.h&gt;</summary><div style="display:contents" dir="auto"><ul id="31a02f67-ed8b-4e06-9018-08851642c9a7" class="bulleted-list"><li style="list-style-type:disc">In C, it uses format string <div style="display:contents" dir="auto"><pre id="12cbecf0-2bc3-4aef-9c7e-c0216bf96036" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;stdio.h&gt;
+int main() {
+	int a, b;
+	int sum;  //need to declare sum now
+	printf(&quot;Enter two numbers&quot;);
+	scanf(&quot;%d%d&quot;, &amp;a,&amp;b); //  deal with address of the input
+	int sum = a + b;
+	printf(sum)
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="b5ef143a-4ec3-46a5-a3fe-7a51cfb2019e" class="bulleted-list"><li style="list-style-type:disc">in C++, it uses stream control <div style="display:contents" dir="auto"><pre id="4f8b8735-233d-4b93-8f40-8ff30c2f212e" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+int main() {
+	int a, b;
+	std::cout &lt;&lt; &quot;Eneter two numbers&quot; &lt;&lt; std::endl;
+	std::cin &gt;&gt; a &gt;&gt; b; // deal with the value of the input 
+	int sum = a + b;
+	std::cout &lt;&lt; sum;
+}</code></pre></div></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="e56d6a1e-2e51-4166-a6e1-170136c5af2e" class="toggle"><li><details open=""><summary>Namespace</summary><div style="display:contents" dir="auto"><ul id="881215a9-c0af-48fc-853b-98bee573032e" class="bulleted-list"><li style="list-style-type:disc">we can use “using namespace std;” to save our time from writing std:: for functions from the standard library. </li></ul></div><div style="display:contents" dir="auto"><ul id="e8f6f63f-a2a9-4f2a-ba54-fb239910af67" class="bulleted-list"><li style="list-style-type:disc">In C, all names are global, we don’t need to write std::printf, etc. While in C++, names from standard library are in std namespace</li></ul></div><div style="display:contents" dir="auto"><ul id="4a11af95-9509-42ae-bc34-8583c5added1" class="bulleted-list"><li style="list-style-type:disc">How to include C library in C++<div style="display:contents" dir="auto"><pre id="8f72979f-d1e4-475a-8fa0-87cb32935a08" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;cmath&gt; // add c as prefix and remove h
+
+std::sqrt(2)</code></pre></div><div style="display:contents" dir="auto"><p id="b8f955a3-5075-443c-92e9-dbabc74b044e" class="">Now functions in cmath are in std name space</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="81f899e5-7d5f-4fb1-ad56-e689429a7354" class="bulleted-list"><li style="list-style-type:disc">You can also include c header directly and they are not in the std namespace. However, this is not prefered <div style="display:contents" dir="auto"><pre id="18c54bf6-fe20-4882-ae8d-9e4240089e68" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;math.h&gt;
+sqrt(2)</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="ca8998d2-f594-4c45-896a-72de530f269e" class="toggle"><li><details open=""><summary>forloop</summary><div style="display:contents" dir="auto"><p id="7e3e14b5-fcf5-42d5-a941-e8906d25945d" class=""> you can declare index in the forloop without considering declaring it ahead. the index will only exist in the for loop. It is “;” in the for loop</p></div><div style="display:contents" dir="auto"><pre id="f8fad2cc-8a3e-4182-b8a3-ffe5727cb4c9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+	cout &lt;&lt; &quot;a loop summing values from 1 to 3&quot;&lt;&lt;endl;
+	int sum = 0;
+	for (int i = 1; i &lt; 4; ++i) {
+		sum += i;
+	}
+	cout &lt;&lt; sum;
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="b0b7f6e4-7a16-49d6-b353-32a3a63191bb" class="toggle"><li><details open=""><summary>bool</summary><div style="display:contents" dir="auto"><ul id="76fc44ba-d025-431c-85e6-e3f6fb46b6ae" class="bulleted-list"><li style="list-style-type:disc">In C++: built in type: true or false. when cout it, it will be 0 or 1.</li></ul></div><div style="display:contents" dir="auto"><ul id="331d5365-b1a5-4fe7-b32b-3b8538161ba7" class="bulleted-list"><li style="list-style-type:disc">In C: int x = true; declare as int </li></ul></div><div style="display:contents" dir="auto"><ul id="7dbcd750-68da-4a59-ac17-a5c561e07dea" class="bulleted-list"><li style="list-style-type:disc">In C, to use bool type, we should include &lt;stdbool.h&gt;</li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="6905e1a8-1319-4475-bd41-07674d2f3694" class="toggle"><li><details open=""><summary>Difference between C and C++ on array and string </summary><div style="display:contents" dir="auto"><ul id="65c5fdf7-588b-4669-be8a-e784e027b754" class="toggle"><li><details open=""><summary>Array</summary><div style="display:contents" dir="auto"><ul id="ed529f1d-fb27-43c7-868a-fda1e59a5f13" class="bulleted-list"><li style="list-style-type:disc">arrays are used in the same way as in C <div style="display:contents" dir="auto"><pre id="91cf152d-1272-4896-9cb5-fbe3324ff169" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int main(){
+	int a[2] = {0,1};
+	// a[0] = 0, a[1] =1
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="d2827508-7721-4afa-8e10-b7ab92ac2886" class="bulleted-list"><li style="list-style-type:disc">There is a difficulty in C: we need to know the size of the array to declare one<div style="display:contents" dir="auto"><pre id="e88fb2b0-8863-462e-af84-cadb3518106c" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// if we don&#x27;t know the size of it, we can use manifest constant to define one
+#define MAX 100
+int main(){
+	int array[Max];
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="90d40818-dad5-454f-9996-196d5e587bf7" class="toggle"><li><details open=""><summary>Comparison on dealing with arrays with unknown size in C and C++</summary><div style="display:contents" dir="auto"><ul id="e10db68d-6109-46ae-8c09-8a7a32d0a91b" class="bulleted-list"><li style="list-style-type:disc"> In C, we use malloc to allocate memories for array<div style="display:contents" dir="auto"><pre id="c614a543-2805-435c-be5a-0211e89b337d" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">	#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+	printf(&quot;enter the size of the array&quot;);
+	int i, sum = 0;
+	scanf(&quot;%d&quot;, count);
+	int *array = (int*) malloc(sizeof(int)*count);
+	for (i = 0; i &lt; count; i++) {
+		array[i] = i;
+		sum += array[i];
+	}
+	printf(&quot;sum is %d&quot;, sum);
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="9763f0c2-eda0-4794-8ce5-758b0b78f53e" class="bulleted-list"><li style="list-style-type:disc">In C++, we can use a vector to define an array and use resize to change its size <div style="display:contents" dir="auto"><pre id="46fcd561-70fd-4890-aabb-ea36b776628d" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;vector&gt; //vector is not a built in type
+using namespace std;
+
+
+int main() {
+	
+	vector&lt;int&gt; array;  // vector &lt;the type of array &gt;
+
+	int sum = 0, count;
+	cout &lt;&lt; &quot;enter the size of array&quot; &lt;&lt; endl;
+
+	cin &gt;&gt; count;
+	array.resize(count);
+
+	for (int i = 0; i &lt; array.size(); i++) {
+		array[i] = i;
+		sum += array[i];
+	}
+	cout &lt;&lt; &quot;The value of sum is:&quot; &lt;&lt; endl;
+	cout &lt;&lt; sum;
+}</code></pre></div></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="416636dc-3a4d-4bb0-9fd1-b785ddd2467f" class="toggle"><li><details open=""><summary>Strings</summary><div style="display:contents" dir="auto"><ul id="cb7ccb9a-44d2-4f62-a0c9-f1f39f6f8c54" class="bulleted-list"><li style="list-style-type:disc">In C, string is an array of char terminated by NULL; it is functions in string.h<div style="display:contents" dir="auto"><pre id="5930d2ec-d0da-45e9-ba50-7ea60e316953" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+	char str1[] = { &#x27;H&#x27;,&#x27;i&#x27; };
+	char str2[] = { &#x27;R&#x27;,&#x27;e&#x27;, &#x27;b&#x27;,&#x27;e&#x27;,&#x27;c&#x27;,&#x27;c&#x27;,&#x27;a&#x27; };
+
+	char str[20];
+	strcpy(str, str1);
+ // to concatenate two strings, you need to copy one to the final string first
+	strcat(str, str2);
+// then concatenate the second one into the copied result 
+	printf(str);
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="e55fa20c-5b30-4124-901f-bbbe6f48bc55" class="bulleted-list"><li style="list-style-type:disc">In C++, it is a type in standard library. It behaves more like built in type data structure<div style="display:contents" dir="auto"><pre id="33b039f6-85e7-41e8-b0c7-c2e6685c5327" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+	string str1 = &quot;Hi&quot;;
+	string str2 = &quot;Rebecca&quot;;
+
+	string str = str1 + str2; // use &quot;+&quot; to concatenate
+
+	cout &lt;&lt; str;
+
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="e9a4d2f0-e689-4fc5-8c4b-fa5d665b6e26" class="bulleted-list"><li style="list-style-type:disc">we can also use operators &lt;, &gt;, ≤, ≥ instead of strcmp </li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="b9ce0c02-b3da-414c-9209-62ed857d843f" class="toggle"><li><details open=""><summary>Difference between C and C++ on sort and search </summary><div style="display:contents" dir="auto"><ul id="28eb1bd2-b988-4c4e-a6da-ec0bdded0551" class="toggle"><li><details open=""><summary>C</summary><div style="display:contents" dir="auto"><ul id="7369fc38-ebee-491c-a689-2c7c09d5356e" class="bulleted-list"><li style="list-style-type:disc">qsort defined in stdlib.h</li></ul></div><div style="display:contents" dir="auto"><ul id="3002b387-e77c-4d8b-9cec-a17966c664af" class="bulleted-list"><li style="list-style-type:disc">command: qsort(array, size of the array, sizeof(array type), compare); <div style="display:contents" dir="auto"><ul id="008e750e-84f5-4ab5-9c64-9d11e4cef06c" class="bulleted-list"><li style="list-style-type:circle">sizeof(array) is used for indicating the step for pointers to move between array elements</li></ul></div><div style="display:contents" dir="auto"><ul id="22a0ec39-00a8-4cb9-879e-a5dbe6399448" class="bulleted-list"><li style="list-style-type:circle">compare: it is a function pointer to use compare function <div style="display:contents" dir="auto"><ul id="634e82c9-718a-4cd7-90ff-695d31308805" class="bulleted-list"><li style="list-style-type:square">because c doesn&#x27;t know what type of data is passed to the function, therefore it defines the address of the pointer: const void *a: const address of pointer void *a</li></ul></div><div style="display:contents" dir="auto"><ul id="991b4955-04a9-4a83-9edf-ff04df0e3c0a" class="bulleted-list"><li style="list-style-type:square">then when you pass data, you are passing the pointer. When directly passing array a, we are passing the pointer of the first element in a</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><pre id="b5da7b5a-e412-4dbe-86c0-298b85b8d7ff" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+using namespace std;
+
+int compare(const void *a, const void *b) {
+	return (*(int*)a &lt; *(int*)b);
+}
+
+int main() {
+	int a[] = { 1,3,4,2,7,5,2 };
+	int size = sizeof(a) / sizeof(int);
+	printf(&quot;size is: %d \n&quot;, sizeof(a));
+
+	qsort(a, size, sizeof(int), compare);
+
+	for (int i = 0; i &lt; size; i++) {
+		printf(&quot;%d \n&quot;, a[i]);
+	}
+
+
+}</code></pre></div><div style="display:contents" dir="auto"><p id="2789a1b3-6b54-4df6-8017-2d2314c75d2e" class="">Binary search</p></div><div style="display:contents" dir="auto"><pre id="6b1f2efb-75e1-4ce1-a3fe-27e0b1c64e50" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+using namespace std;
+
+int compare(const void * x, const void * b) {
+	if (*(int*)x &lt; *(int*)b) return 1;
+	if (*(int*)x == *(int*)b) return 0;
+	if (*(int*)x &gt; *(int*)b) return -1;
+}
+
+int main() {
+	int a[] = { 1,3,4,2,7,5,2 };
+	int size = sizeof(a) / sizeof(int);
+	int key = 2;
+
+
+
+	if (bsearch(&amp;key, a, 7, sizeof(int), compare)) {
+		printf(&quot;found&quot;);
+	}
+	else
+		printf( &quot;not found&quot;);
+
+
+
+
+}</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2de4e65d-156e-49f7-8ec9-2872096de27e" class="toggle"><li><details open=""><summary>C++</summary><div style="display:contents" dir="auto"><ul id="aa6df41a-5024-44f7-94ae-9bf6e0adad99" class="bulleted-list"><li style="list-style-type:disc">should include library algorithm</li></ul></div><div style="display:contents" dir="auto"><ul id="6a22a370-b6a0-4499-a5bd-5c21f88cd779" class="bulleted-list"><li style="list-style-type:disc">can define your own compare function. The compare function can be defined out of main function </li></ul></div><div style="display:contents" dir="auto"><ul id="2c16f468-5d10-40ab-8a14-592db1a9719d" class="bulleted-list"><li style="list-style-type:disc">we can directly use values in compare function </li></ul></div><div style="display:contents" dir="auto"><pre id="94e5be60-64a7-4a51-8d4b-70943f5372b6" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+bool compare(int x, int y) {
+	return (x &gt; y);
+}
+
+int main() {
+	int a[] = { 1,3,4,2,0,7,6,5,5 };
+	int size = sizeof(a) / sizeof(int);
+	cout &lt;&lt; size &lt;&lt; endl;
+
+	sort (a, a + size, compare);
+	// pass the pointer to the sort 
+	// compare is optional, the default is sorting in ascending order 
+	for (int i = 0; i &lt; size; i++) {
+		cout &lt;&lt; a[i] &lt;&lt;&quot;&quot;&lt;&lt; endl;
+	}
+	
+}</code></pre></div><div style="display:contents" dir="auto"><ul id="a76050d3-2ceb-441e-b64f-efabd6ed15fd" class="bulleted-list"><li style="list-style-type:disc">binary search</li></ul></div><div style="display:contents" dir="auto"><pre id="ebe5ee9a-360e-4d6f-b13b-3f3058bafc42" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+bool compare(int x, int y) {
+	return (x &gt; y);
+}
+
+int main() {
+	int a[] = {1,2,3,4};
+	int size = sizeof(a) / sizeof(int);
+	cout &lt;&lt; size &lt;&lt; endl;
+	int key = 6;
+
+	if (binary_search(a, a+size, key)) {
+		cout &lt;&lt; &quot;found&quot; &lt;&lt; endl;
+		cout &lt;&lt; binary_search(a, a + 4, key) &lt;&lt; endl;
+	}
+	else {
+		cout &lt;&lt; binary_search(a, a + 4, key) &lt;&lt; endl;
+		cout &lt;&lt; &quot;not found&quot; &lt;&lt; endl;
+	}
+
+}</code></pre></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="e07a4e15-b152-46c7-b88f-95f2c327933d" class="toggle"><li><details open=""><summary>Difference between C and C++ on the stack</summary><div style="display:contents" dir="auto"><ul id="1ef150fb-a9fb-47f8-bc26-9cae363671ce" class="toggle"><li><details open=""><summary>C</summary><div style="display:contents" dir="auto"><ul id="811dbd03-52c2-4d8c-b344-d91e12a5475a" class="bulleted-list"><li style="list-style-type:disc">def: stack is a LIFO (last in first out container) that can maintain arbitrary number of data items — all of the same type</li></ul></div><div style="display:contents" dir="auto"><ul id="2d0770ef-9adf-4ce4-bb95-e3f2fc19e6d7" class="bulleted-list"><li style="list-style-type:disc">To create a stack, we need to:<div style="display:contents" dir="auto"><ul id="5b07a0ac-963e-45fd-a13f-6a72631eaa09" class="bulleted-list"><li style="list-style-type:circle">decide on the data type</li></ul></div><div style="display:contents" dir="auto"><ul id="b800ad7f-a974-47bd-be94-4a942343cdf9" class="bulleted-list"><li style="list-style-type:circle">define a structure for stack and declare a top variable in the structure</li></ul></div><div style="display:contents" dir="auto"><ul id="9102bd9c-94c2-42e2-9aa6-6ed9a47f9fa8" class="bulleted-list"><li style="list-style-type:circle">write separate functions for push, pop, top and isempty using the declared structure</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="6cbf1d91-338f-4f7b-8e77-b8983221e6ea" class="bulleted-list"><li style="list-style-type:disc">if we do any change of the data type of elements, we will need to re-implement all stack codes and change in all functions</li></ul></div><div style="display:contents" dir="auto"><ul id="8491cd47-0746-41b8-b5a6-17ac8b8f5583" class="bulleted-list"><li style="list-style-type:disc">In C library, we don’t have a ready to use stack as other functions in math like sin, cos etc</li></ul></div><div style="display:contents" dir="auto"><ul id="ffd55178-b3a7-4b45-9d18-e240e31226cd" class="bulleted-list"><li style="list-style-type:disc">An example of using stack</li></ul></div><div style="display:contents" dir="auto"><pre id="83017627-ceb8-4a29-8c78-5f2ae75cdd04" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">Evaluation of postfix expression 
+input: 123*+4- (which  == (1+2*3-4))
+1 is the first in element
+then 2
+then 3
+then * which applies to 2 and 3 to give 6
+then + which applies to 6 and 1 to give 7
+then 4
+then - which applies to 7 and 4 to give 3</code></pre></div><div style="display:contents" dir="auto"><ul id="9b32ac88-3c6e-4754-a322-354e1ebb6bb9" class="bulleted-list"><li style="list-style-type:disc">what is arrow?<div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="0bcdec01-5015-499d-8ec3-cb28288df7df"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">The -&gt; operator in C or C++ gives the value held by variable_name to structure or union variable pointer_name.</div></figure></div></li></ul></div><div style="display:contents" dir="auto"><ul id="bc8c6bc0-1168-41b3-b8ce-924ddf0ab897" class="bulleted-list"><li style="list-style-type:disc">The postfix expression demo <div style="display:contents" dir="auto"><pre id="3822ee82-9f60-48c6-85b5-61483d1a3f4d" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+typedef struct stack {
+	char data[100];
+	int top;
+} stack;
+
+int empty(stack *p) {
+	return (p-&gt;top == -1);
+}
+
+int top(stack *p) {
+	return p-&gt;data[p-&gt;top];
+}
+
+void push(stack *p, char x) {
+	p-&gt;data[++(p-&gt;top)] = x ;
+}
+
+void pop(stack *p) {
+	(p-&gt;top) = (p-&gt;top) - 1;
+}
+
+int main() {
+	stack s;
+	s.top = -1;
+
+	// postfix expression : 1,2,3,*,+,4,-
+	char postfix[] = { &#x27;1&#x27;,&#x27;2&#x27;,&#x27;3&#x27;,&#x27;*&#x27;,&#x27;+&#x27;,&#x27;4&#x27;,&#x27;-&#x27; };
+	int i, op1, op2;
+
+	for (i = 0; i &lt; 7; i++) {
+		char ch = postfix[i];
+		if (isdigit(ch)) {
+			printf(&quot;this is %d\n&quot;, ch - &#x27;0&#x27;);
+			push(&amp;s, ch - &#x27;0&#x27;);
+		}
+		else {
+			op2 = top(&amp;s); pop(&amp;s);
+			op1 = top(&amp;s); pop(&amp;s);
+			printf(&quot;now op1 is %d, op2 is %d \n&quot;, op1, op2);
+			switch (ch) {
+			case &#x27;+&#x27;: push(&amp;s, op1 + op2); break;
+			case &#x27;-&#x27;: push(&amp;s, op1 - op2); break;
+			case &#x27;*&#x27;: push(&amp;s, op1*op2); break;
+			case &#x27;/&#x27;: push(&amp;s, op1 / op2); break;	
+			}
+		}
+	}
+	printf(&quot;Evalusation %d \n&quot;, top(&amp;s));
+}</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="84903234-2065-491c-a471-0a908929868a" class="toggle"><li><details open=""><summary>C++</summary><div style="display:contents" dir="auto"><ul id="893bfb76-8495-4d9b-9cdc-1b408ded21ba" class="toggle"><li><details open=""><summary>Stack in C++</summary><div style="display:contents" dir="auto"><ul id="11be5b98-6836-4b81-bdcb-745392a4eae1" class="bulleted-list"><li style="list-style-type:disc"> C++ standard library provide a read-made stack for any type of elements</li></ul></div><div style="display:contents" dir="auto"><ul id="688542de-ae20-47e2-a2e7-1a13508735bf" class="bulleted-list"><li style="list-style-type:disc">To create a stack<div style="display:contents" dir="auto"><ul id="f47024c0-01b8-454d-a74c-e10ee55dd21e" class="bulleted-list"><li style="list-style-type:circle">include a stack header</li></ul></div><div style="display:contents" dir="auto"><ul id="f4d16ef4-0b60-4d46-bdd7-1da11448eef0" class="bulleted-list"><li style="list-style-type:circle">instantiate a stack with proper element type (like char)</li></ul></div><div style="display:contents" dir="auto"><ul id="637d07ed-9d80-45cc-8b3e-02d1c113b1c3" class="bulleted-list"><li style="list-style-type:circle">use the functions of the stack objects for stack operations</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="524e7a36-9fb7-4593-b5f7-18257d741a27" class="bulleted-list"><li style="list-style-type:disc">we don’t need to define stack now<div style="display:contents" dir="auto"><pre id="ab26d045-80fd-4bef-852a-fd2b42d0f7b0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+
+int main() {
+	//postfix expression: 1,2,3,*,+,4,-
+
+	char postfix[] = { &#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27;,&#x27;*&#x27;,&#x27;+&#x27;,&#x27;4&#x27;,&#x27;-&#x27; };
+	stack&lt;int&gt; s;
+	char ch;
+
+	for (int i = 0; i &lt; 7; i++) {
+		ch = postfix[i];
+		if (isdigit(ch)) {
+			s.push(ch - &#x27;0&#x27;);
+		}
+		else {
+			int op1 = s.top(); s.pop();
+			int op2 = s.top(); s.pop();
+			switch (ch) {
+				case &#x27;+&#x27;: s.push(op1 + op2); break;
+				case &#x27;-&#x27;: s.push(op2 - op1); break;
+				case &#x27;*&#x27;: s.push(op2 * op1); break;
+				case &#x27;/&#x27;: s.push(op2 / op1); break;
+			}
+		}
+	}
+	cout &lt;&lt; &quot;Evaluation is :&quot; &lt;&lt; s.top();
+}</code></pre></div></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="32f157a6-00e9-4f7b-89ee-d99e1f8e6e92" class="toggle"><li><details open=""><summary>C++ ready -to-use data structures</summary><div style="display:contents" dir="auto"><ul id="96754ae6-4b3a-468a-9d13-aa6037abd1b5" class="bulleted-list"><li style="list-style-type:disc">queue: first in first out</li></ul></div><div style="display:contents" dir="auto"><ul id="87b8a5ce-d63a-4d1e-8edf-061057113755" class="bulleted-list"><li style="list-style-type:disc">deque: can remove elements in both ends</li></ul></div><div style="display:contents" dir="auto"><ul id="318d7145-c020-4768-979f-79c4cc951b47" class="bulleted-list"><li style="list-style-type:disc">list</li></ul></div><div style="display:contents" dir="auto"><ul id="bc8a635a-f41e-4289-95bc-ce2856ae6c7c" class="bulleted-list"><li style="list-style-type:disc">map: key value pair</li></ul></div><div style="display:contents" dir="auto"><ul id="9c7e31bd-2177-421c-b49b-38bdb7ec217b" class="bulleted-list"><li style="list-style-type:disc">set: the order is not important </li></ul></div><div style="display:contents" dir="auto"><ul id="75c6d750-f2ef-4f48-bb10-8dbd78d12565" class="bulleted-list"><li style="list-style-type:disc">... and more </li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="b27648a7-29cb-4851-b9f1-ae4c9edab99e" class="toggle"><li><details open=""><summary>Constants and inline functions</summary><div style="display:contents" dir="auto"><ul id="903e3e50-ef6f-4437-b43b-cd6c26bbef3e" class="toggle"><li><details open=""><summary>Basic: cv -qualifier</summary><div style="display:contents" dir="auto"><ul id="63ef32e8-89a9-4b13-ae22-96d77ff6f556" class="bulleted-list"><li style="list-style-type:disc">user can also create symbolic constant<div style="display:contents" dir="auto"><pre id="a5e9412c-9240-4286-ba83-97c34f6e6920" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">float Pi = 3.14;
+// It is treated as a variable, the program can change it 
+
+const float Pi = 3.14
+// now it is treated as a constant and can&#x27;t be changed later
+// any attempt of changing the value will result in compilation error</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="b3c4f83f-d5fe-4b04-9a18-8dfb345f290f" class="bulleted-list"><li style="list-style-type:disc">volatile: each time you read a variable, it may change even you didn’t make any assignments after defining it. <div style="display:contents" dir="auto"><ul id="cb3d86a4-2450-4686-8f77-2cf09aa1f02d" class="bulleted-list"><li style="list-style-type:circle">A variable is taken as a volatile if it can be changed by hardware, the kernel of the operating system. It is important to model the behaviour. That is why we need it </li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="333c7077-3686-408b-b844-43e42c2f0d49" class="bulleted-list"><li style="list-style-type:disc">cv-qualifier: a declaration may be prefixed with a qualifier constant or volatile</li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="6fda3d59-468b-4859-9dd4-bb291c1a89fd" class="toggle"><li><details open=""><summary>using volatile</summary><div style="display:contents" dir="auto"><pre id="96cff485-7e85-436c-9ce3-a2159a18e46a" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">static int i;
+void function(void){
+	i = 0;
+	while (i!=100); 
+}
+// above is an infinite loop and the compiler will optimize it automatically to:
+
+static int i;
+void fun(void){
+	i=0;
+	while (1); 
+}
+// if we define i as a volatile, then the compiler will not modify the code
+
+static volatile int i;
+void func(void){
+	i=0;
+	while(i!=100);
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="1c8b4cff-242b-4db9-82d9-cb676e9e010c" class="toggle"><li><details open=""><summary>Macros: function body and function call are not compiled together</summary><div style="display:contents" dir="auto"><ul id="c27435eb-ca76-49ff-a473-ba502992c334" class="bulleted-list"><li style="list-style-type:disc">#define function(parameter) expression</li></ul></div><div style="display:contents" dir="auto"><pre id="e5f31890-3f94-449e-bfb9-c031f9b489c9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+#define funct(x) x*x
+int main() {
+	int a = 2;
+	cout &lt;&lt; funct(a) &lt;&lt; endl;
+	return 0;
+}
+// however there is a problem, if you type (a+1), instead of getting 9, it will retrun 5</code></pre></div><div style="display:contents" dir="auto"><ul id="25c0523a-5267-41da-811f-f2ef1d55eb8f" class="bulleted-list"><li style="list-style-type:disc">to correct the above problem</li></ul></div><div style="display:contents" dir="auto"><pre id="097fb568-c1fd-4833-9eca-11dfe926f74a" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+#define funct(x) (x)*(x)
+int main() {
+	int a = 2;
+	cout &lt;&lt; funct(a+1) &lt;&lt; endl;
+	return 0;
+}
+// the result now is 9</code></pre></div><div style="display:contents" dir="auto"><ul id="566a7c1f-7013-4c81-a6e5-d99bda62094a" class="bulleted-list"><li style="list-style-type:disc">worse case could appear:</li></ul></div><div style="display:contents" dir="auto"><pre id="9924de41-8f45-4484-9316-5ad87a1082df" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+#define funct(x) (x)*(x)
+int main() {
+	int a = 2;
+	cout &lt;&lt; funct(++a) &lt;&lt; endl;
+	return 0;
+}
+// the result is 25 instead of 9 because pointer of a has been increased once in
+// funct(++a) part. And increase the second time at define part (++a) * (++a)</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="9e83405a-871a-4a4b-add6-c3edced9712a" class="toggle"><li><details open=""><summary>Inline function: function body and function call are compiled together</summary><div style="display:contents" dir="auto"><pre id="f61a71f2-7141-4e7e-b6d0-add1fa704c01" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+inline int funct(int x) { return x * x; }
+int main() {
+	int a = 2;
+	cout &lt;&lt; funct(++a) &lt;&lt; endl;
+	return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><ul id="5008d151-e003-47f0-9b3d-3607cc23dec5" class="bulleted-list"><li style="list-style-type:disc">inline function checks input type while macro doesn’t do that </li></ul></div><div style="display:contents" dir="auto"><ul id="1f40a637-c158-491d-abbe-cb5b7aded959" class="bulleted-list"><li style="list-style-type:disc">macro will not be debugged while inline function is able to have that </li></ul></div><div style="display:contents" dir="auto"><ul id="86984ec2-a4c8-4218-9d56-dbea8296632b" class="bulleted-list"><li style="list-style-type:disc">inline is a directive. if the compiler find the function body is very large, it will not inline it though you tell it to inline the function; Inline functions can not be recursive. </li></ul></div><div style="display:contents" dir="auto"><ul id="ba56df49-42fe-4ca7-8ddd-b8122dd7601f" class="bulleted-list"><li style="list-style-type:disc">inline functions must not have two different definitions</li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="5dcc251c-cff8-4d5e-883f-f9063978e655" class="toggle"><li><details open=""><summary>Reference and pointer</summary><div style="display:contents" dir="auto"><ul id="18fe8e59-85ad-4848-8bc7-e60598d0756c" class="toggle"><li><details open=""><summary>Reference: different from pointer</summary><div style="display:contents" dir="auto"><ul id="7e5e91c4-bcfb-47ae-9742-769740ec1b3f" class="toggle"><li><details open=""><summary>def of reference: a reference is an alias for an existing variable</summary><div style="display:contents" dir="auto"><pre id="b2c95afc-011f-4bc1-80fc-fcecb2df76d9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int i =15;
+int &amp;j = i; // j is a reference to i
+
+// i : variable
+// 15: memory content
+// 200: address
+// j: alia or reference, have the same address as i </code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="16ba1935-ac9a-4ff1-abe8-90b69d123bc0" class="bulleted-list"><li style="list-style-type:disc">behaviour of reference<div style="display:contents" dir="auto"><ul id="a0d62f4b-5384-49d2-bae8-842c22f4ca85" class="bulleted-list"><li style="list-style-type:circle">int a = 10, &amp;b = a;</li></ul></div><div style="display:contents" dir="auto"><ul id="990f91f1-a7a0-443d-b631-9b138e432544" class="bulleted-list"><li style="list-style-type:circle">a and b have the same value and the same address</li></ul></div><div style="display:contents" dir="auto"><ul id="25c6d830-8d62-4691-aeda-0e8e70b73704" class="bulleted-list"><li style="list-style-type:circle">any one of them change will lead to the change of each other</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="e78e49e4-16ac-4bfe-8d76-e1ea589be8ef" class="toggle"><li><details open=""><summary>pay attension to the following errors</summary><div style="display:contents" dir="auto"><ul id="e62fe495-b192-40d6-a773-5144e7ba52d8" class="bulleted-list"><li style="list-style-type:disc">you should alias a varibale to an existing variable</li></ul></div><div style="display:contents" dir="auto"><ul id="5029614f-193b-4125-b0fd-fdfc2a9e2313" class="bulleted-list"><li style="list-style-type:disc">you can not reference to a value directly unless the reference is constant<div style="display:contents" dir="auto"><pre id="56f96dbe-4867-4784-b527-72557ae0ff72" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int &amp;j = 5; // wrong
+const int &amp;j = 5; // good to go now</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="210f28a3-a45b-4fa5-9475-77f7cfb6a848" class="bulleted-list"><li style="list-style-type:disc">can not reference to a temporary address<div style="display:contents" dir="auto"><pre id="f9c05674-feb9-48bb-8b60-04018d413976" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"> int &amp;i = j+k; // the address of the result j+k is temporary, it is wrong 
+//unless we set the address to be constant 
+const int &amp;i = j+k;</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="af22c907-9ec0-4f40-bcac-83440397b78b" class="toggle"><li><details open=""><summary>difference between call by reference and call by value</summary><div style="display:contents" dir="auto"><pre id="8991f033-3cc7-411c-b7c8-979ae54e3831" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+
+int function(int &amp;b, int c) {
+	cout &lt;&lt; &quot;address of b &quot; &lt;&lt; &amp;b &lt;&lt; endl;
+	cout &lt;&lt; &quot;address of c &quot; &lt;&lt; &amp;c &lt;&lt; endl;
+	cout &lt;&lt; &quot;value of b &quot; &lt;&lt; b &lt;&lt; endl;
+	cout &lt;&lt; &quot;value of c &quot; &lt;&lt; c &lt;&lt; endl;
+	return 0;
+}
+int main() {
+	int a = 2;
+	cout &lt;&lt; function(a, a) &lt;&lt; endl;
+
+	cout &lt;&lt; &quot;address of a &quot; &lt;&lt; &amp;a &lt;&lt; &quot;value of a &quot; &lt;&lt; a &lt;&lt; endl;
+	return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><ul id="75fb2974-2f3f-4448-9d3b-ea3832497e3b" class="bulleted-list"><li style="list-style-type:disc">when you call by reference, the formal param b and actual param share the same address and same value. When call by value, they only share the same value. </li></ul></div><div style="display:contents" dir="auto"><ul id="8bf0d988-05e7-4779-a291-558a16b1910c" class="bulleted-list"><li style="list-style-type:disc">The change made on formal parameter will not be updated to actual parameter. Therefore we need pointer and reference </li></ul></div><div style="display:contents" dir="auto"><ul id="b350e464-819d-46db-8354-0cb72cf9c56a" class="bulleted-list"><li style="list-style-type:disc">An example: call by pointer. The pointer doesn’t change but the value it points to change<div style="display:contents" dir="auto"><pre id="eef041e4-1822-4e2a-a0a7-205a01ef8afa" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+
+int swap(int *x, int *y) {
+	cout &lt;&lt; *x &lt;&lt; endl;
+	int t = *x;
+	*x = *y;
+	*y = t;
+	return 0;
+}
+int main() {
+	int a1 = 2, a2 = 3;
+	cout &lt;&lt; &quot;before swap: &quot; &lt;&lt;a1&lt;&lt;a2 &lt;&lt; endl;
+	swap(&amp;a1, &amp;a2);
+
+	cout &lt;&lt; &quot;after swap: &quot; &lt;&lt; a1 &lt;&lt; a2 &lt;&lt; endl;
+	return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="d0dbdbd1-ebb1-424a-9746-9a20cef1b096" class="">call by reference, things are much easier now</p></div><div style="display:contents" dir="auto"><pre id="2145b344-336c-447f-ba95-fcff7b0151ae" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+
+int swap(int &amp;x, int &amp;y) {
+	int t = x;  // it doesn&#x27;t change the address
+	x = y;
+	y = t;
+	// after swapping, x address is the same 
+	return 0;
+}
+int main() {
+	int a1 = 2, a2 = 3;
+	cout &lt;&lt; &quot;before swap: &quot; &lt;&lt;a1&lt;&lt;a2 &lt;&lt; endl;
+	swap(a1, a2);
+
+	cout &lt;&lt; &quot;after swap: &quot; &lt;&lt; a1 &lt;&lt; a2 &lt;&lt; endl;
+	return 0;
+}</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="a4fa3ecd-6301-4d2f-aded-b9e425a8ffca" class="toggle"><li><details open=""><summary>Summary: if we want to change the value of actutual parameters, we shall use call by reference. Or we can just use call by value. However, call by value requires us to store data one more time which costs additional memory. Therefore we usually also use call by reference but set the reference to be const </summary><div style="display:contents" dir="auto"><pre id="56ca5777-48c3-45ae-8bb3-d23663d3b715" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+
+int add(const int &amp;x) {
+	return (x + 1); 
+// means if we don&#x27;t set it to constant, we need to store x+1 to an additional 
+// variable
+}
+int main() {
+	int a2 = 3;
+	cout &lt;&lt; add(a2) &lt;&lt; endl;
+	cout &lt;&lt; a2 &lt;&lt; endl;
+	return 0;
+}
+// return 4 and a2 is still 3</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="81b8f327-bc9a-4188-a021-5117db0de633" class="toggle"><li><details open=""><summary>Return by value vs return by reference</summary><div style="display:contents" dir="auto"><ul id="e4178251-4ab6-4631-9a6c-aa965c37fca1" class="bulleted-list"><li style="list-style-type:disc">return by value<div style="display:contents" dir="auto"><pre id="ce85a71a-9d02-4990-8bfa-73c893c36d52" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+
+int add(const int &amp;x) {
+	return (x+1);
+}
+int main() {
+	int a1 = 2, a2 = 3;
+	const int &amp;b = add(a2); 
+//address of b is different because the returned vbalue is x+1 
+	cout &lt;&lt; &quot;value of b is: &quot; &lt;&lt; b &lt;&lt; &quot;\t&quot; &lt;&lt; &quot;address of b is&quot; &lt;&lt; &amp;b &lt;&lt; endl;
+	cout &lt;&lt; &quot;address of a2 is :&quot; &lt;&lt; &amp;a2 &lt;&lt; endl;
+	cout &lt;&lt; a2 &lt;&lt; endl;
+	return 0;
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="a645ad6d-cc48-418d-852b-b47800eccbb5" class="bulleted-list"><li style="list-style-type:disc">return by reference: don’t return the reference of a local variable but only return existing variables<div style="display:contents" dir="auto"><pre id="94e21e2b-f85c-4ba2-8d90-8537fbcd53c5" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+
+const int&amp; add( int &amp;x) {
+	cout &lt;&lt; x &lt;&lt; endl;
+	return (x+1);// return a calculated value, we should use const in front
+// if it is a local variable, then it can be return as constness reference
+}
+int main() {
+	int a1 = 2, a2 = 4;
+	
+	const int &amp;b = add(a2); 
+	cout &lt;&lt; &quot;the address of b is: &quot; &lt;&lt; &amp;b &lt;&lt; endl;
+	cout &lt;&lt; &quot;address of a2 is :&quot; &lt;&lt; &amp;a2 &lt;&lt; endl;
+	cout &lt;&lt; a2 &lt;&lt; endl;
+
+	return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><pre id="0509cbda-adbe-4424-b760-199ed52c8aed" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+
+const int&amp; add( int &amp;x) {
+	cout &lt;&lt; x &lt;&lt; endl;
+	return (x+1);// return a calculated value, we should use const in front
+// if it is a local variable, then it can be return as constness reference
+}
+int main() {
+	int a1 = 2, a2 = 4;
+	
+	const int &amp;b = add(a2); 
+	cout &lt;&lt; &quot;the address of b is: &quot; &lt;&lt; &amp;b &lt;&lt; endl;
+	cout &lt;&lt; &quot;address of a2 is :&quot; &lt;&lt; &amp;a2 &lt;&lt; endl;
+	cout &lt;&lt; a2 &lt;&lt; endl;
+
+	return 0;
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f4f1f26d-7f5c-40ed-96b7-655d6eb37d10" class="bulleted-list"><li style="list-style-type:disc">Risks of return by reference: change the returned reference will lead to change on input<div style="display:contents" dir="auto"><pre id="4cb9d155-ace1-4b5b-aea3-f862f9f564fe" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+
+int&amp; add(int &amp;x) {
+	return (x);
+}
+int main() {
+	int a1 = 2, a2 = 4;
+	int &amp;b = add(a2);
+	cout &lt;&lt; &quot;the address of b is: &quot; &lt;&lt; &amp;b &lt;&lt; endl;
+	cout &lt;&lt; &quot;address of a2 is :&quot; &lt;&lt; &amp;a2 &lt;&lt; endl;
+	add(a2) = 3; 
+	cout &lt;&lt; &quot;enter here&quot; &lt;&lt; a2 &lt;&lt; endl;
+	return 0;
+}</code></pre></div></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="d1a843ef-328b-4dbd-b0a6-e7b30aac719a" class="toggle"><li><details open=""><summary>difference between reference and pointers </summary><div style="display:contents" dir="auto"><ul id="0eae33dc-9d4f-4f42-a0e7-831da6c89c72" class="bulleted-list"><li style="list-style-type:disc">Both refers to address</li></ul></div><div style="display:contents" dir="auto"><ul id="243f5e16-8781-407c-b154-44f2975fa880" class="bulleted-list"><li style="list-style-type:disc">pointers can point to NULL while reference can not <div style="display:contents" dir="auto"><pre id="5200843c-6ef2-45d5-8b88-83baa2bfd6a9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int *p = NULL; //p is not pointing
+int &amp;j; //wrong </code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2a77571e-0e21-41ac-ae64-545100a46051" class="bulleted-list"><li style="list-style-type:disc">At different time, pointers can point to different variables<div style="display:contents" dir="auto"><pre id="18736530-b62b-4d5d-bee8-0aa5ac9cb5b3" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int a, b, *p;
+p = &amp;a; //p points to a
+...
+p= &amp;b // p points to b </code></pre></div><div style="display:contents" dir="auto"><p id="0dd0ffdd-116e-40ec-afa7-d45a0089c0c6" class="">however for reference</p></div><div style="display:contents" dir="auto"><pre id="24d4f657-5ae5-43c0-bcc0-ec5c2c240dfa" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int a, c, &amp;b =a;
+..
+&amp;b = c;
+// now &amp;b represents a, you can not assign c to a. If so, error will occur</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1aba0529-c692-48bb-b752-23f380acd03e" class="bulleted-list"><li style="list-style-type:disc">NULL checking is required for pointer but not for reference</li></ul></div><div style="display:contents" dir="auto"><ul id="aa56e682-f1ee-4f07-a5e3-5967b5ecb629" class="bulleted-list"><li style="list-style-type:disc">For pointer, we can modify the address(++p, - -p); for reference we can not operate on the address</li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="a39051ae-4b7a-4f33-a225-accbacb95196" class="toggle"><li><details open=""><summary>for pointer</summary><div style="display:contents" dir="auto"><ul id="3153b296-a663-4913-9878-2c8b13953cf4" class="bulleted-list"><li style="list-style-type:disc">get the address of a variable: &amp;a</li></ul></div><div style="display:contents" dir="auto"><ul id="45b92bfd-d91c-416d-801a-b95539bfdfdb" class="bulleted-list"><li style="list-style-type:disc">dereferencing a pointer using *: *a</li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="576863b2-72e7-4ac5-9c76-79baf55bd79e" class="toggle"><li><details open=""><summary>Reference</summary><div style="display:contents" dir="auto"><ul id="a6582ac1-6c0d-4d26-b5f7-f6d06c25fded" class="bulleted-list"><li style="list-style-type:disc">it is just pointer in disguise</li></ul></div><div style="display:contents" dir="auto"><ul id="bba2a1d4-16c8-4a71-99a2-6751da1d80f4" class="bulleted-list"><li style="list-style-type:disc">reference is not a new variable, it has to refer to an existing varible</li></ul></div><div style="display:contents" dir="auto"><pre id="b03a8ed3-ea1f-41de-86ae-1f6099356e45" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int main(){
+	int a = 5;
+// to define a pointer
+	int* b = &amp;a ; // assign the address of a to pointer b 
+// to define a reference
+	int&amp; ref = a;  // &amp; is part of the declaration 
+}</code></pre></div><div style="display:contents" dir="auto"><ul id="a4d9a568-7bf2-4e84-9ff2-a6711e467ac6" class="bulleted-list"><li style="list-style-type:disc">if we write a function and pass by pointer <div style="display:contents" dir="auto"><pre id="2b9bfca6-975a-4145-bf0a-b1a2e25f1c23" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">void increment(int* value){
+	(*value) ++;
+}
+int main(){
+	int a =5;
+	increment(&amp;a);
+	std::cout&lt;&lt;a&lt;&lt;std::endl;
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="9798e4bb-a294-4766-b4fd-3a36cbf7f015" class="bulleted-list"><li style="list-style-type:disc">To make our code cleaner and easier to read, we can just use reference<div style="display:contents" dir="auto"><pre id="f166f824-f7aa-4e35-a55d-691af51922b2" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">	#include &lt;iostream&gt;
+	void increment(int&amp; value) 
+	{
+	(value)++;
+}
+int main() {
+	int a = 5;
+	increment(a);
+	std::cout &lt;&lt; a &lt;&lt; std::endl;
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="ff63f841-bfd1-4e3c-b953-683ea1bbc20d" class="bulleted-list"><li style="list-style-type:disc">Once you defined a reference, you can not refer it to another variable. While for pointers, there is no such problems. <div style="display:contents" dir="auto"><pre id="8c788cb4-20fb-4249-8bc0-b61f59cfa663" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int a = 8,
+int b = 3;
+int &amp; ref = a;
+ref = b;
+//if you assign ref to a then assign ref to b, then all things will just euqal b</code></pre></div></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="841a2ee2-0749-408a-88dd-2d1de5c5710e" class="toggle"><li><details open=""><summary>Default parameters</summary><div style="display:contents" dir="auto"><ul id="ea76264f-9ad5-4242-b528-94925b2f58d4" class="bulleted-list"><li style="list-style-type:disc">function with a default paramter<div style="display:contents" dir="auto"><pre id="a684c1d1-7d64-4a35-ad59-e4f080355b20" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int IdentityFunction(int a =10){
+	return (a);
+}
+int main(){
+	int x = 5,y;
+	y = IdentityFunction();
+	cout&lt;&lt;y&lt;&lt;endl;
+	return 0; 
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="b6e6394e-9645-497d-9fc9-80f1e72c377d" class="toggle"><li><details open=""><summary>restrictions on default parameters</summary><div style="display:contents" dir="auto"><ul id="020eda37-af5f-4e4f-bbf0-75d355e89539" class="bulleted-list"><li style="list-style-type:disc">all parameters to the right of a parameter with default argument must have default arguments (function f)</li></ul></div><div style="display:contents" dir="auto"><ul id="63d249ad-c2c3-4569-a181-0c565c2fe4b5" class="bulleted-list"><li style="list-style-type:disc">default arguments cannot be re-defined <div style="display:contents" dir="auto"><pre id="8bbd9416-0e18-4f2b-93a0-d2ef1ecb63de" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">void g(int, double = 0);
+void g(int, double =2); // error
+void g(int, double = 0); // still error if you rewrite the same thing again,
+// the compiler will get confused anyway </code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="aed49683-4a13-40bf-865d-c524598bb2e1" class="bulleted-list"><li style="list-style-type:disc">All non-defaulted parameters must be specified as actual parameters while call the function <div style="display:contents" dir="auto"><pre id="99a3a286-c234-47c7-a2ea-0f15d382ec14" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">void g(int, double = 0)
+
+// while calling it 
+g() // will lead to error</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="7493c7d9-8cf9-4255-b05d-643ca0955bbd" class="bulleted-list"><li style="list-style-type:disc">Default parameters should be supplied only in a header file and not in the definition of a function <div style="display:contents" dir="auto"><ul id="5a3151f3-33ea-478b-b5b1-ab87479c3ccb" class="bulleted-list"><li style="list-style-type:circle">Reseason for that is because we want to default overloaded function together so that we can track on which parameters is default </li></ul></div><div style="display:contents" dir="auto"><ul id="47bc1071-28b3-41a2-908d-ecec102413b5" class="bulleted-list"><li style="list-style-type:circle">it is better to default them in the same place </li></ul></div><div style="display:contents" dir="auto"><pre id="29c633f0-c87c-497b-bac1-1cb0865e8693" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// in header file
+void g(int, double, char = &#x27;c&#x27;);
+
+// while in the source file, we write
+void g(int i=0, double, char)
+
+// it is then hard to compare and track the overloaded functions</code></pre></div></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="62fea169-969c-413a-8f38-ac4a0e524fb7" class="toggle"><li><details open=""><summary>function overloading </summary><div style="display:contents" dir="auto"><ul id="c94bfe66-48ae-4055-8710-d4c03123836e" class="bulleted-list"><li style="list-style-type:disc">In C, every function name should be distinct, but in C++, functions can share the same name however have different parameters</li></ul></div><div style="display:contents" dir="auto"><pre id="533cbbf8-be36-4f5d-9321-11f17e29f883" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">typedef struct {int data[10][10];} Mat;
+typedef struct {int data[1][10];} VecRow;
+typedef struct {int data[10][1];} VecCol;
+
+void Multiply(const Mat&amp;a, const Mat&amp;b, Mat&amp;c){/* c = a*b */};
+void Multiply(const VecRow&amp;a, const Mat&amp;b, Mat&amp;c){/* c = a*b */};
+void Multiply(const Mat&amp;a, const VecCol&amp;b, Mat&amp;c){/* c = a*b */};
+void Multiply(const VecRow&amp;a, const VecCol&amp;b, Mat&amp;c){/* c = a*b */};
+void Multiply(const VecCol&amp;a, const VecRow&amp;b, Mat&amp;c){/* c = a*b */};
+
+int main(){
+	Mat m1, m2, rm; VecRow rv, rrv; VecCol cv, rcv; int r;
+	Multiply(m1, m2, rm); // rm &lt;-- m1*m2
+	Multiply(m1, cv, rcv); // rcv &lt;-- m1*cv
+	Multiply(rv, m2, rrv); // rrv &lt;-- rv*m2
+	Multiply(cv, rv, rm); // rm &lt;-- cv*rv
+	Multiply(rv, cv, r); // r&lt;-- rv*cv
+	return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="6433eb94-a096-4cd4-bcc1-585cbd3ef780" class="">given the actual parameters, the function can automatically match the function to operate according to the input type. Function selection is performed by the compiler </p></div><div style="display:contents" dir="auto"><ul id="d16f588a-fcc8-43fb-984c-4fc69081bdca" class="bulleted-list"><li style="list-style-type:disc">the parameters of the overloaded function can be different </li></ul></div><div style="display:contents" dir="auto"><pre id="386d0224-0038-4a56-9866-f5c05f162239" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int Area(int a, int b) {return (a*b);}
+double Area(double c) {return (c*c);}</code></pre></div><div style="display:contents" dir="auto"><ul id="29682a29-0950-41da-8ded-1c028f141101" class="bulleted-list"><li style="list-style-type:disc">the function that is overloaded should have the similar functionality and their input parameters should be distinct </li></ul></div><div style="display:contents" dir="auto"><ul id="07aca5ce-d809-4918-93c7-8c8233131bcd" class="bulleted-list"><li style="list-style-type:disc">Two functions having the same signature (name, parameters) but different return types can not be overloaded<div style="display:contents" dir="auto"><pre id="0acc7c88-9c66-4d86-a1df-4b295e6b4b1d" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int Area(int a, int b){return (a*b);}
+double Area(int a, int b) {return (a+b);}</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="6d4a1527-f417-4330-8556-ab741a82f7c4" class="toggle"><li><details open=""><summary>Overload Resolution</summary><div style="display:contents" dir="auto"><ul id="9d8acbce-3fcc-4b05-8dbe-c3bb180eee47" class="bulleted-list"><li style="list-style-type:disc">a process of selecting function to operate for compiler. It follows the following steps<div style="display:contents" dir="auto"><ul id="59cbd611-34b7-49fe-8b9e-a021288c23c4" class="bulleted-list"><li style="list-style-type:circle">if we want to resolve overloaded functions with one parameter<div style="display:contents" dir="auto"><ul id="53cd76b9-a30b-4a0d-9d5f-39b098e9b96d" class="bulleted-list"><li style="list-style-type:square">we first identify the set of candidat functions</li></ul></div><div style="display:contents" dir="auto"><ul id="82e63487-e273-4783-8fef-6c772b852d61" class="bulleted-list"><li style="list-style-type:square">from the set of candidate functions identify the set of viable functions which has one parameter as input </li></ul></div><div style="display:contents" dir="auto"><ul id="5244fe3d-c038-4465-88f1-a2d05abbdea4" class="bulleted-list"><li style="list-style-type:square">select the best viable function through the following order <div style="display:contents" dir="auto"><ul id="01f29fcc-ff39-4e26-9776-583e509f0caf" class="bulleted-list"><li style="list-style-type:disc">exact match</li></ul></div><div style="display:contents" dir="auto"><ul id="aa769c46-3e3d-4a0f-bd92-9d73c67de186" class="bulleted-list"><li style="list-style-type:disc">promotion</li></ul></div><div style="display:contents" dir="auto"><ul id="ddd0d6ce-5f50-40c3-9e0f-6622f400a29b" class="bulleted-list"><li style="list-style-type:disc">standard type conversion </li></ul></div><div style="display:contents" dir="auto"><ul id="7b54d345-f153-4819-8907-754f1eca513d" class="bulleted-list"><li style="list-style-type:disc">user defined type conversion </li></ul></div></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><pre id="b152260a-3726-44b3-8fe7-ce368e64e627" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">//In the context of a list of function prototypes:
+int g(double); //F1
+void f(); //F2
+void f(int); //F3
+double h(void); //F4
+int g(char, int); //F5 
+void f(double, double =3.4); //F6
+void h(int, double); //F7
+void f(char, char *); //F8 
+
+// the call site to resolve is :
+f(5.6)</code></pre></div><div style="display:contents" dir="auto"><ul id="81c5ce42-70fc-4633-948f-029ca1a36e69" class="bulleted-list"><li style="list-style-type:circle">resolution:<div style="display:contents" dir="auto"><ul id="da23c42a-7ba6-44cb-821a-d57e1544b5b1" class="bulleted-list"><li style="list-style-type:square">candidate functions: F2, F3, F6, F8 </li></ul></div><div style="display:contents" dir="auto"><ul id="a128c04b-9af4-4b68-9607-93c7312e2651" class="bulleted-list"><li style="list-style-type:square">viable functions (by <style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo mathvariant="normal">≠</mo></mrow><annotation encoding="application/x-tex">\neq</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mrel"><span class="mrel"><span class="mord vbox"><span class="thinbox"><span class="rlap"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="inner"><span class="mord"><span class="mrel"></span></span></span><span class="fix"></span></span></span></span></span><span class="mrel">=</span></span></span></span></span></span></span> of parameters): F3, F6 (can take in one or two parameters)</li></ul></div><div style="display:contents" dir="auto"><ul id="5f44d5d2-9095-4f87-bced-bcb7441bda35" class="bulleted-list"><li style="list-style-type:square">Best viable function (by type exact match) </li></ul></div></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="e24dae70-5d17-4e2e-8243-b58b5568f6e3" class="toggle"><li><details open=""><summary>Exact match</summary><div style="display:contents" dir="auto"><ul id="65b16ebc-c55c-49e4-86c0-812ef6965204" class="bulleted-list"><li style="list-style-type:disc">lvalue-to-rvalue conversion: the most common and simple converstion <div style="display:contents" dir="auto"><ul id="f4f0e6e6-3290-4023-83ff-93aff500b647" class="bulleted-list"><li style="list-style-type:circle">lvalue: the address of the value</li></ul></div><div style="display:contents" dir="auto"><ul id="e9e89873-a417-4fe7-957c-c927c770acb2" class="bulleted-list"><li style="list-style-type:circle">rvalue: the value</li></ul></div><div style="display:contents" dir="auto"><ul id="bac35fd4-2878-4daa-a324-57fc2e5887c9" class="bulleted-list"><li style="list-style-type:circle">a = b: we are interested in the address of a and the value of b </li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f6f12378-f62d-452c-a7c2-93680a463c58" class="bulleted-list"><li style="list-style-type:disc">array-to-pointer<div style="display:contents" dir="auto"><p id="0a12c298-4450-47bd-be4c-5eae5bef6372" class="">if the function to be resolved has pointer as the input, we can convert array to be the pointer and it is still an exact match</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="7aa7e931-637a-49fc-90a3-1d12d1648766" class="bulleted-list"><li style="list-style-type:disc">function-to-pointer<div style="display:contents" dir="auto"><p id="24bf48a1-556f-4e13-b0d6-262c85dc6391" class="">if the function to be resolved has pointer as the input, we can convert function to be the pointer and it is still an exact match</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="3dfeeaa6-9b21-4053-ba18-50ee7482ee73" class="bulleted-list"><li style="list-style-type:disc">qualification conversion <div style="display:contents" dir="auto"><p id="35aae35e-fc69-43f7-bdaf-d488bde7689b" class="">converting pointer (only) to const pointer </p></div></li></ul></div><div style="display:contents" dir="auto"><p id="21b2b578-fa5d-4340-a9fe-2ce1da8eabc6" class="">
+</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="481ae1a0-8091-420f-b59d-48b756b0e09a" class="toggle"><li><details open=""><summary>Example of Promotion: doesn’t loose information because it converts int to double for example</summary><div style="display:contents" dir="auto"><ul id="585004f9-c625-4f09-868f-8e446e33871a" class="bulleted-list"><li style="list-style-type:disc"> char to int; float to double</li></ul></div><div style="display:contents" dir="auto"><ul id="902185d6-9b57-4b65-9dd0-1b77fe7f3248" class="bulleted-list"><li style="list-style-type:disc">enum to int / short / unsigned int / ..</li></ul></div><div style="display:contents" dir="auto"><ul id="a05802f7-58b7-4ecc-aad0-720d44107dd2" class="bulleted-list"><li style="list-style-type:disc">bool or  int </li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="538dd5ef-b1ed-47a7-8147-99f9a4efbd89" class="toggle"><li><details open=""><summary>Examples of Standard conversion: easy to loose information </summary><div style="display:contents" dir="auto"><ul id="7c2678d5-a94f-4db7-a409-26d405129915" class="bulleted-list"><li style="list-style-type:disc"> integral conversion </li></ul></div><div style="display:contents" dir="auto"><ul id="966ab051-8e85-40f8-adfe-a58d594fd449" class="bulleted-list"><li style="list-style-type:disc">floating point conversion </li></ul></div><div style="display:contents" dir="auto"><ul id="b1ce4c1c-4b0d-403d-9cda-16586c75c54e" class="bulleted-list"><li style="list-style-type:disc">floating point to integral conversion </li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="574ec101-8c9e-47d6-a707-7d6a488f7ba6" class="bulleted-list"><li style="list-style-type:disc">compilers deal with deafult parameters as a special case of function overloading. Therefore function overloading with default parameters may fail cause solutions are  ambiguous <div style="display:contents" dir="auto"><pre id="91ca1d3e-a507-4601-aebd-3ccf5f078e13" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int f(int a = 1, int b =2); 
+
+// the above decoration is the same as :
+
+int f();
+int f(int);
+int f(int, int)；</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="18bfadb2-1f6c-4973-a5a8-22851653a8e4" class="toggle"><li><details open=""><summary>Operator Overloading</summary><div style="display:contents" dir="auto"><ul id="b5e58b55-e669-458d-ad15-3ba6fc317a33" class="toggle"><li><details open=""><summary>Differences between operators and functions</summary><div style="display:contents" dir="auto"><ul id="64df91f0-a315-4b65-a8f7-9dc55a16bdbc" class="bulleted-list"><li style="list-style-type:disc">Operator usually is written in infix notation while functions are written in prefix notation<div style="display:contents" dir="auto"><pre id="5456b484-e786-4688-b90d-91529edc1112" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// infix notation
+a+b
+// prefix notation 
+add(a,b)</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2c681848-24d6-4952-a33e-30661299a965" class="bulleted-list"><li style="list-style-type:disc">operators usually operate on one or more operands and typically up to 3 (unary, binary or ternary) while functions can take arbitrary number of arguments </li></ul></div><div style="display:contents" dir="auto"><ul id="25b666b0-cac7-44ea-97b2-cb0087c010cd" class="bulleted-list"><li style="list-style-type:disc">operators usually produce one result, while function can return void </li></ul></div><div style="display:contents" dir="auto"><ul id="d8930650-64ba-488a-ba96-12d9a68dccb4" class="bulleted-list"><li style="list-style-type:disc">operators are predefined. while functions can be defined as needed </li></ul></div><div style="display:contents" dir="auto"><ul id="e52492f1-6c4e-4357-9bda-b4f33a1edc70" class="bulleted-list"><li style="list-style-type:disc">the order of execution for operator dependes on their order while for functions, it depends on the depth of nesting </li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="e71b1e6d-7637-4e91-83d1-1a494a7d65f2" class="toggle"><li><details open=""><summary>operator functions</summary><div style="display:contents" dir="auto"><ul id="1439bd00-fa02-40b0-9863-929cc9bed173" class="bulleted-list"><li style="list-style-type:disc">each predefined operators have implicit operator functions which can not be redefined<div style="display:contents" dir="auto"><ul id="7327ed2a-f589-481a-bb39-5746d01f822f" class="bulleted-list"><li style="list-style-type:circle">a+b → operator+(a,b)</li></ul></div><div style="display:contents" dir="auto"><ul id="b876a0f8-04ac-4398-b3a4-16b5fff45ebf" class="bulleted-list"><li style="list-style-type:circle">a = b  → operator=(a,b)</li></ul></div><div style="display:contents" dir="auto"><ul id="04e9ecde-efab-4eb5-a5fe-1edf64eff416" class="bulleted-list"><li style="list-style-type:circle">c = a+b → operator=(c, operator+(a,b))</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="7a51dbed-42d8-487e-a110-130d31ecb7db" class="bulleted-list"><li style="list-style-type:disc">An operator function may have signature like<div style="display:contents" dir="auto"><pre id="f942a353-f133-4c56-a04d-29134f7d7b0c" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">Mytype a, b 
+Mytype operator+(Mytype, Mytype); 
+
+a+b // calls operator+(a,b)</code></pre></div><div style="display:contents" dir="auto"><p id="a51df146-1496-4b12-bd56-73525c7a3b5c" class="">
+</p></div></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="c57fb12b-f38f-4d6d-abf3-3bd56b1e17ba" class="toggle"><li><details open=""><summary>class and object  </summary><div style="display:contents" dir="auto"><ul id="8cf746d1-7724-4509-9bf2-0f0a2c20b3d9" class="bulleted-list"><li style="list-style-type:disc">user defined data type    </li></ul></div><div style="display:contents" dir="auto"><ul id="3aea3244-2ffc-47e7-9eaa-f66694e570b9" class="toggle"><li><details open=""><summary>practice on coding stack</summary><div style="display:contents" dir="auto"><pre id="22ada475-35c4-473d-bed3-29dc30858111" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// use class to define stack 
+# include &lt;iostream&gt;
+#include &lt;ctype.h&gt;
+using namespace std;
+
+typedef struct _string {const char *str; } String;
+class stringclass {
+public:
+		char data_[100];
+		int top_;
+	void push(char x) { data_[++top_] = x; }
+	char top() { return data_[top_]; }
+	void pop() { --top_; }
+	bool isempty() { return (top_ == -1); }
+};
+
+int main() {
+	char a1[100];
+	cin &gt;&gt; a1;
+	stringclass s; s.top_ = -1; s.data_;
+	for (int i = 0; i &lt; 5; i++) {
+		cout &lt;&lt; i &lt;&lt; endl;
+		s.push(a1[i]);
+	}
+	for (int i = 0; i &lt; 5; i++) {
+		cout &lt;&lt; s.top() &lt;&lt; endl;
+		s.pop();
+	}
+	return 0;
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3ea25963-763a-4014-bdd6-572dab44f978" class="toggle"><li><details open=""><summary>practice on coding queue</summary><div style="display:contents" dir="auto"><pre id="1fe49ffa-212e-432c-8a6d-4cc2d8bf3288" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+
+class queue {
+public:
+	char data[100];
+	int top_;
+
+ void top() {  top_++; }
+ char pop() { return data[top_]; }
+ void push(char x) { data[++top_] = x; }
+
+
+
+
+};
+int main() {
+	char a[10] = { &#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;,&#x27;d&#x27; };
+	queue s; s.top_ = -1;
+	for (int i = 0; i &lt; 4; i++) {
+		s.push(a[i]);
+	}
+
+	s.top_ = 0;
+	for (int i = 0; i &lt; 4; i++) {
+		cout&lt;&lt;s.pop()&lt;&lt;endl;
+		s.top();
+	}
+	return 0;
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="605c9175-4e14-42e7-8edf-f7cb28c976b5" class="toggle"><li><details open=""><summary>constructors used to initialize the class object: the constructor function should also below public. public means any code outside of the class can have acess to the content below public. while private variable can be seen by function in public </summary><div style="display:contents" dir="auto"><pre id="6d4ea308-3fee-4f96-a458-01fe729fd4f4" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class Book {
+public:
+	string title;
+	string author;
+	int page;
+	Book (string atitle, string aauthor, int apage){
+	title = atitle;
+	author = aauthor;
+	page = apage;
+	}  // Here it is not a function 
+	Book (){
+	title = &quot;no title&quot;;
+	author = &quot;no author&quot;;
+	page = 0;
+} // can also define the second constructor and pass nothing to it
+};</code></pre></div><div style="display:contents" dir="auto"><pre id="48cf0407-3455-4f15-a633-b062ace226bf" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int main(){
+	Book book1(&quot;title&quot;, &quot;author&quot;, 70);
+	Book book2(); 
+	return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><pre id="ac7ee791-9164-4ea5-85fa-7a5cd67c1b09" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// use constructor to initialize an array 
+
+class queue{
+public:
+	int data[3];
+	int top_;
+	queue: data{1,2,3}{top_ = 0;}
+	
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="ca1e668a-1540-4b14-bb8d-958792fca1af" class="toggle"><li><details open=""><summary>Object function</summary><div style="display:contents" dir="auto"><ul id="a21db99e-95eb-4ff1-bf0e-c6808f6d42c7" class="bulleted-list"><li style="list-style-type:disc">functions defined in the class for class object</li></ul></div><div style="display:contents" dir="auto"><ul id="be6bde15-c4c9-4bba-b126-db826951b5f9" class="bulleted-list"><li style="list-style-type:disc">no code demo here </li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="520c0f7c-4759-4e59-abd7-df3a07b1be8b" class="toggle"><li><details open=""><summary>Getters and setters</summary><div style="display:contents" dir="auto"><ul id="6c71746d-c439-490f-a5b4-e89fc1e62e8e" class="toggle"><li><details open=""><summary>anything under private can be accessed by the command inside the class but can not be accessed by command outside of the class </summary><div style="display:contents" dir="auto"><pre id="93614a06-62fb-4f82-97e9-700de3629f98" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+
+class one {
+public:
+	int a;
+	int b;
+
+	one(int a_v, int b_v) {
+		a = a_v;
+		set_b(b_v);
+	}
+	void set_b(int sb_v) {
+		b = -1 * sb_v;
+	}
+	
+
+
+};
+
+
+int main() {
+
+	one test(1, 2);
+	cout &lt;&lt; test.b &lt;&lt; endl;
+
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="0cfcca19-1116-464b-8d08-854015d0164e" class="toggle"><li><details open=""><summary>Get and set function to access private attributes</summary><div style="display:contents" dir="auto"><pre id="108eabeb-3d0c-44ef-aaf7-6c36b53596c1" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+
+class one {
+private:
+	int b;
+public:
+	int a;
+	one(int a_v, int b_v) {
+		a = a_v;
+		set_b(b_v);
+	}
+	void set_b(int sb_v) {
+		b = -1 * sb_v;
+	}
+	int get_b() {
+		return b;
+	}
+};
+
+int main() {
+	one test(1, 2);
+	cout &lt;&lt; test.get_b() &lt;&lt; endl;
+}</code></pre></div></details></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="03ca07f2-f08d-4516-a98b-116f8c7313bd" class="toggle"><li><details open=""><summary>class vs struct</summary><div style="display:contents" dir="auto"><ul id="3b025bcf-54aa-4695-a7d5-556d9677b0bc" class="bulleted-list"><li style="list-style-type:disc">they are similar </li></ul></div><div style="display:contents" dir="auto"><ul id="fdabbd74-7ee7-4c0d-bdf0-21294c20caa1" class="bulleted-list"><li style="list-style-type:disc">Things in a class is default pravite. While struct is default public</li></ul></div><div style="display:contents" dir="auto"><ul id="5921538f-8887-4d50-ba42-04368a5485ca" class="bulleted-list"><li style="list-style-type:disc">When to use truct and when to use class really depends oncoding style</li></ul></div><div style="display:contents" dir="auto"><ul id="c057b166-31b4-4656-aa08-69e0f20b9992" class="bulleted-list"><li style="list-style-type:disc">One suggestion: use struct to represent pure data object; when there is inheritence, use class</li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="a22d19ff-edf8-4079-93cc-3dc7d236da2a" class="toggle"><li><details open=""><summary>state of object</summary><div style="display:contents" dir="auto"><ul id="c178ca8e-7662-4a4d-8abd-058b7591a130" class="bulleted-list"><li style="list-style-type:disc">definition of state: all parameters in an object</li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="5c309667-df3b-4891-9a4b-b07d42c3b091" class="code code-wrap"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">class </code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="355719e6-9a93-45bd-aed2-9c82088a115e" class="toggle"><li><details open=""><summary>math functions</summary><div style="display:contents" dir="auto"><ul id="fe5be904-6040-4f6c-b986-25d321d846f1" class="bulleted-list"><li style="list-style-type:disc">round()</li></ul></div><div style="display:contents" dir="auto"><ul id="42989f65-7493-4aa6-917a-cf2d5c559e80" class="bulleted-list"><li style="list-style-type:disc">ceil()</li></ul></div><div style="display:contents" dir="auto"><ul id="3db27ae6-e55b-401c-9bc9-8c2925b70722" class="bulleted-list"><li style="list-style-type:disc">floor()</li></ul></div><div style="display:contents" dir="auto"><ul id="c680236e-5ef8-4fa6-9dc7-67ffef63ad7c" class="bulleted-list"><li style="list-style-type:disc">fmax(x1, x2)</li></ul></div><div style="display:contents" dir="auto"><ul id="713daa60-3886-4c93-802e-33c166f76147" class="bulleted-list"><li style="list-style-type:disc">fmin(x1, x2)</li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="c23d81e2-f2b5-49a8-a5a5-aa4f63dc77aa" class="toggle"><li><details open=""><summary>get input</summary><div style="display:contents" dir="auto"><ul id="a8f214fb-1f9f-4203-8226-9de092b8fac4" class="bulleted-list"><li style="list-style-type:disc">cin &gt;&gt; </li></ul></div><div style="display:contents" dir="auto"><ul id="308239a6-eb1e-4b6a-bdb2-efe452c9036b" class="bulleted-list"><li style="list-style-type:disc">getline(cin, variable name)</li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="ad55d5e5-d47f-4043-aebd-767161479472" class="toggle"><li><details open=""><summary>Inheritance</summary><div style="display:contents" dir="auto"><ul id="9c8106ce-973c-4a53-ae2d-82a4d9016e8c" class="bulleted-list"><li style="list-style-type:disc">inherit a class in a new class<div style="display:contents" dir="auto"><pre id="1b69c4c8-b1cc-4ea8-be4d-07df97590d36" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class one {
+public:
+	int a = 0;
+	int b = 1;
+	void function(int a, int b) {
+		cout &lt;&lt; a + b &lt;&lt; endl;
+	}
+	void call() {
+		function(a, b);
+	}
+};
+
+class two: public one {
+public:
+	int a = 2, b = 4;
+	void call2() {
+		cout &lt;&lt; &quot;call in two&quot; &lt;&lt; a &lt;&lt; endl;
+	}
+};
+
+int main() {
+	one test;
+	test.call();
+	two test2;
+	test2.call();
+	return 0;
+}
+</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="e6783299-dfdc-4107-9441-bf99c3df7151" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="8e5c9a36-f249-422f-b657-9ca716188993" class="toggle"><li><details open=""><summary>Scope resolution operator (::)</summary><div style="display:contents" dir="auto"><p id="7d6a2313-e1fc-4562-abcb-6ff0079dcf67" class="">Scope resolution operator is used to qualify the hidden names. It in general has two usages</p></div><div style="display:contents" dir="auto"><ul id="21d47431-9800-4b19-8941-e92708185e73" class="toggle"><li><details open=""><summary>Use global variable inside a class or function where there is an explicit declaration of the same name</summary></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="9904513f-306d-45e5-88fc-ba0610bc6466" class="toggle"><li><details open=""><summary>Compiler + linker </summary><div style="display:contents" dir="auto"><ul id="c434d55d-0933-4927-aae8-42b0fcd17a47" class="bulleted-list"><li style="list-style-type:disc">take text file and convert it into object file <div style="display:contents" dir="auto"><ul id="aa66afb9-3861-44f6-8d59-770b9cdbbddd" class="bulleted-list"><li style="list-style-type:circle">Convert English text into abstract syntax tree — constant data or instructions (machine code)</li></ul></div><div style="display:contents" dir="auto"><ul id="f9ec3fc5-30df-4760-b6d7-a14259fba34e" class="bulleted-list"><li style="list-style-type:circle">The cpp file is called translation unit. Compiler will generate object file for each cpp file </li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="0779607e-f28e-44a5-9017-cab556df01a1" class="bulleted-list"><li style="list-style-type:disc">The object file can be passed to linker to do linking </li></ul></div><div style="display:contents" dir="auto"><ul id="dfdaada1-20d1-40ed-b2e8-0dcbc259fbec" class="toggle"><li><details open=""><summary>compiler</summary><div style="display:contents" dir="auto"><ul id="965ae571-82a0-4797-aded-4d076be522b6" class="bulleted-list"><li style="list-style-type:disc">preprocess: #include go to the include file and past all content in the file to the current cpp </li></ul></div><div style="display:contents" dir="auto"><ul id="45f0cd5e-02d6-4cf6-afa9-50b985fa82bc" class="bulleted-list"><li style="list-style-type:disc">#if Enif<div style="display:contents" dir="auto"><pre id="af5687cc-5379-4f03-b814-cfcf07f5d71f" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#if 0
+int main(){
+	return 0;
+}
+#endif 
+
+// the preprocessing step will not include
+//the main function then </code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="bbb1efe1-e0c5-45dd-a77f-a8a57f54dd94" class="bulleted-list"><li style="list-style-type:disc">preprocess file shows you how the code is translated and it has extension .i </li></ul></div><div style="display:contents" dir="auto"><ul id="2d784a15-abf2-4d42-9289-1f3a8201b783" class="bulleted-list"><li style="list-style-type:disc">After preprocessing, it will generate obj file which is machine code for your cpu to run </li></ul></div><div style="display:contents" dir="auto"><ul id="54497101-1a20-47cf-891b-6c5469f80e52" class="bulleted-list"><li style="list-style-type:disc">We can convert the obj file into asm file which shows assembly language</li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="93ed110e-8388-4231-ac89-f816ee801d0d" class="toggle"><li><details open=""><summary>Linker</summary><div style="display:contents" dir="auto"><ul id="0df4adc4-c54b-4de8-b974-184c3b2ec1ca" class="bulleted-list"><li style="list-style-type:disc">Object files are independent of each other. We need to link them together to tell them the relationship between them</li></ul></div><div style="display:contents" dir="auto"><ul id="84f087be-6c2c-4ed0-964a-3442e4ec5b32" class="bulleted-list"><li style="list-style-type:disc">When errors happen during compiling stage, it will show errors starting with C. When errors happened during linking stage, it will show errors starting with L.</li></ul></div><div style="display:contents" dir="auto"><ul id="daede6c6-7ff0-41d0-885d-0b886ec8311c" class="bulleted-list"><li style="list-style-type:disc">While linking files, we need an entry to process. I.e. main function </li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="1284ee72-d7dc-4626-b5c9-cc7646f214d2" class="toggle"><li><details open=""><summary>Static</summary><div style="display:contents" dir="auto"><ul id="6c64a846-466d-4a3e-b83b-2d1dcda064a0" class="toggle"><li><details open=""><summary>Use static outside of the class or struct </summary><div style="display:contents" dir="auto"><ul id="53d28c7c-8936-4231-bf4c-d58ba6ec20f7" class="bulleted-list"><li style="list-style-type:disc">If you define something with static, while linking files, the linker will not go outside of the scope of this translation unit for its definition</li></ul></div><div style="display:contents" dir="auto"><ul id="0693ba2a-0f6e-4a42-95c5-546b58f39fb1" class="bulleted-list"><li style="list-style-type:disc">Unless you really want your methods or variables be cross linked, it is better to use static as much as possible </li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="033078a0-73e6-4fc1-9808-47da8a7270b4" class="toggle"><li><details open=""><summary>Use static inside of the class or struct</summary><div style="display:contents" dir="auto"><ul id="4815d880-9410-443f-9fd7-3f6626c87581" class="bulleted-list"><li style="list-style-type:disc">If you make a variable static, it means there will be only on instance for that variable across all variables </li></ul></div><div style="display:contents" dir="auto"><ul id="2e817d9b-685a-4906-9284-ba43d871b3a6" class="bulleted-list"><li style="list-style-type:disc">static method can not process nonstatic instance, it will have no reference to the variables defined nonstaticly in the current class</li></ul></div><div style="display:contents" dir="auto"><pre id="7ed64b2a-2236-41e9-b2cf-2e5f09ee6a65" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">struct entity{
+	int x,y;
+	void print(){
+		cout&lt;&lt;x&lt;&lt;y;
+	}
+}
+
+int main(){
+	entity e = {1,2};
+	e.print();
+	
+	entity e1 = {3,4};
+	e1.print();
+
+}
+// if x and y is not static, the print result
+// will be different for e and e1
+
+// if it is static, then varibles are more like
+//instance in a namespace
+
+struct entity{
+	static int x,y;
+	void print(){
+		cout&lt;&lt;x&lt;&lt;y;
+	}
+}
+int entity::x, entity::y;
+int main(){
+	entity e = {1,2};
+	e.print();
+	
+	entity e1 = {3,4};
+	e1.print();
+
+}
+// e and e1 will all print 3,4
+</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="4d939d65-085e-43a1-9bfa-a704a6d38f9d" class="toggle"><li><details open=""><summary>static for classes and structs in C++ </summary><div style="display:contents" dir="auto"><ul id="ba75d347-eae5-4f0b-82b3-ba4d6c9a89e6" class="bulleted-list"><li style="list-style-type:disc">static varible or metods defined in classes and structs share the same memory across all instances</li></ul></div><div style="display:contents" dir="auto"><ul id="291bde2c-282e-405c-b250-6b496de7c050" class="bulleted-list"><li style="list-style-type:disc">if it is not static, it can have two instance with x and y defined respectively<div style="display:contents" dir="auto"><pre id="53b69a29-66f7-4174-b7f3-ca22d095c8ab" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+
+class player
+{
+public:
+	int x, y;
+};
+
+int main() {
+	player test = {2, 3};
+	player two = {5, 6};
+	std::cout &lt;&lt; test.x &lt;&lt; std::endl;
+	            
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="a3b321c1-d124-4686-959b-9d9c8e658cc1" class="bulleted-list"><li style="list-style-type:disc">if it is static, x and y are not members of a class, we can not use initializer {x,y} to initialize the clas<div style="display:contents" dir="auto"><pre id="0c802894-1603-4b0b-8260-b074af10496a" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+
+class player
+{
+public:
+	static int x, y;
+};
+
+int player::x;
+int player::y;
+
+int main() {
+	player test;
+	test.x = 2;
+
+	player two;
+	two.x = 4;
+	std::cout &lt;&lt; test.x &lt;&lt; std::endl;
+	std::cout &lt;&lt; two.x &lt;&lt; std::endl;	            
+}
+// after making x and y static, different instances test and two&#x27;s x and y 
+// share the same memory 
+// the printed result is 4 4</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f0548302-7989-461e-ad0b-ba57b964ef3a" class="bulleted-list"><li style="list-style-type:disc">static method can not access non static variable. It can be viewed as just a normal method defined in the class namespace. They can only have acesss to the static variable in the class <div style="display:contents" dir="auto"><pre id="eae819cc-9404-43e3-b820-ada86d2e3f44" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+
+class player
+{
+public:
+	static int x, y;
+	static void print() {
+		std::cout &lt;&lt; x &lt;&lt; std::endl;
+	}
+};
+
+int player::x;
+int player::y;
+
+int main() {
+	player test;
+	test.x = 2;
+
+	player two;
+	two.x = 4;
+	test.print();
+	two.print();
+	            
+}</code></pre></div></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="1011e74e-43b3-4581-b0d8-72690ff7a256" class="toggle"><li><details open=""><summary>Enum</summary><div style="display:contents" dir="auto"><ul id="a8f8f2f4-0b2c-4b3e-92d3-22d0f53e0fcd" class="bulleted-list"><li style="list-style-type:disc">it is just a way to give certain values to a name so that you don’t need to deal with integers </li></ul></div><div style="display:contents" dir="auto"><pre id="ad8740b2-4a4f-4cc3-9a5f-ddde956f0127" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int a = 0;
+int b = 1;
+int c = 2;
+
+int main(){
+	int d = a;
+	if (d == 2){
+   //do something here
+	}
+}</code></pre></div><div style="display:contents" dir="auto"><p id="89ed82ce-a8d7-4be0-a540-a138e1b73a0b" class="">By using enum, we can make the code cleaner and limit variables range</p></div><div style="display:contents" dir="auto"><pre id="0e2faa07-4c76-4a0c-a325-111e5eee0ee2" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">enum number{
+	a,b,c;
+}
+int main(){
+	number d = a;
+	if (d&gt;c){
+		//do something here
+	}
+}
+
+// if we define a,b,c using enum in a class log
+//then a,b,c is in the namespace of log
+//it can be accessed using log::a</code></pre></div><div style="display:contents" dir="auto"><p id="9fabbf6e-a3b4-4c6e-ae31-7f41f2160ddd" class="">
+</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3c966580-cd64-4264-aabb-e6041357133b" class="toggle"><li><details open=""><summary>Virtual Class </summary><div style="display:contents" dir="auto"><ul id="dc2343e7-a687-4288-9a90-4f13218507cf" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><ul id="e3a9b48c-f09d-46f3-b440-4916f26e15f6" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><p id="81cb3563-9dfd-42f7-ba61-f329b8ba2f45" class="">
+</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="dac6a799-1ae5-4584-9848-290a0410d2ec" class="toggle"><li><details open=""><summary>Linked nodes</summary><div style="display:contents" dir="auto"><pre id="11b88356-3bf6-4401-ad39-3a4524267712" class="code code-wrap"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">struct ListNode{
+	int data;
+	ListNode * next;
+}
+int main(){
+	node1 = new ListNode(1);
+	node2 = new ListNode(2);
+	node1 -&gt;next = node2
+	node2 -&gt;next = NULL;
+}</code></pre></div><div style="display:contents" dir="auto"><p id="91bd113e-a85b-4b2e-a119-ccb0e60be1ad" class="">
+</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3a3a5956-77ac-4e23-a36b-66bf220c9404" class="toggle"><li><details open=""><summary>Grid </summary><div style="display:contents" dir="auto"><ul id="bc3872b8-1ec8-4b8d-83d8-3db25aff186a" class="bulleted-list"><li style="list-style-type:disc">a 2-dimensional indexed collection of elements</li></ul></div><div style="display:contents" dir="auto"><pre id="3f409562-c63e-4f01-9bab-75f98f4d9853" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">Grid&lt;type&gt; name;
+Grid&lt;int&gt; matrix(4,3);
+matrix[1][0] = 42; </code></pre></div><div style="display:contents" dir="auto"><pre id="b628d548-313d-4e06-bf81-55d938ed6219" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">Grid&lt;string&gt; chessBoard; 
+// the grid is unusable until you resize it to its 
+//proper size
+chessBoard.resize(8,8)</code></pre></div><div style="display:contents" dir="ltr"><figure id="a7f74525-711e-4942-ab15-84b71e9a25cc" class="image"><a href="C++/C7E2701A-4169-451C-9AA3-7570B4CC5A24.jpeg"><img style="width:665.96875px" src="C++/C7E2701A-4169-451C-9AA3-7570B4CC5A24.jpeg"/></a></figure></div><div style="display:contents" dir="auto"><ul id="bf9042a7-46b1-4e8b-af90-bfdfdab6d275" class="bulleted-list"><li style="list-style-type:disc">when you pass a collection as a parameter, you can pass it as reference to make the program more efficient. Or it will copy the whole thing which will take up too much memory <div style="display:contents" dir="auto"><pre id="91d7980c-2a21-431e-847e-c0aaf20fddc8" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int compute(Grid&lt;int&gt;&amp; a){
+ .... 
+}</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="6b7e7351-3ce6-460f-be7c-35004bc278b2" class="toggle"><li><details open=""><summary>IO stream</summary><div style="display:contents" dir="auto"><pre id="6a8a499a-96d0-4b97-a040-3044ebe7c1d4" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;fstream&gt;
+ifstream input
+input.open(&quot;hi.txt&quot;)
+string line;
+while (getline(input, line)){
+	cout&lt;&lt;line&lt;&lt;endl;
+}
+// getline will return a boolean value to indicatee
+// whether getline operation is successful or not
+// the read line will be stored in variable line </code></pre></div><div style="display:contents" dir="ltr"><figure id="ef740c70-d358-427a-8c87-96fff0e31f84" class="image"><a href="C++/93ED10D5-026F-4A46-B96B-87E8B0C6F760.jpeg"><img style="width:665.984375px" src="C++/93ED10D5-026F-4A46-B96B-87E8B0C6F760.jpeg"/></a></figure></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="d879a8b6-2f1f-46d8-af2a-8d8145647b7f" class="toggle"><li><details open=""><summary>For each loop (only for simple operations)</summary><div style="display:contents" dir="auto"><pre id="e8588728-e0e2-4631-907e-edec08e90cbb" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">for (string s : v){
+	cout &lt;&lt; s &lt;&lt; endl; 
+}</code></pre></div><div style="display:contents" dir="auto"><pre id="99354a2d-4775-4a9e-a6f1-1ff4fa0fd645" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;int&gt; numbers = {1, 2, 3, 4, 5};
+
+    for (int number : numbers) {
+        std::cout &lt;&lt; number &lt;&lt; &quot; &quot;;
+    }
+
+    return 0;
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="9b03cbba-4e23-4d2d-81a3-0c770256ef41" class="toggle"><li><details open=""><summary>Vector </summary><div style="display:contents" dir="auto"><ul id="23a30fcf-064f-488c-9b35-b8ace417e529" class="bulleted-list"><li style="list-style-type:disc">when you loop over a vector, you can loop backwards </li></ul></div><div style="display:contents" dir="auto"><ul id="e3cefca0-4858-44f5-9a3b-1c1273c316c7" class="bulleted-list"><li style="list-style-type:disc">Vector are a wrapper of arrays. Wrap some functionality around array. When you do insertion, you will shift each element one address right to the insertion place</li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="6519d684-247f-44f2-8283-65ca696e181b" class="toggle"><li><details open=""><summary>Linked list</summary><div style="display:contents" dir="auto"><ul id="ee87ed24-88f9-4053-8125-f1bf1ba311c3" class="bulleted-list"><li style="list-style-type:disc">store data in independent nodes and add links to link them together </li></ul></div><div style="display:contents" dir="auto"><ul id="a009fd24-869d-4a8c-8b7c-e25a7595a59e" class="bulleted-list"><li style="list-style-type:disc">When you want to insert something, you don’t need to slide every element over but just break link, insert node and add links again. It is faster comparing to vectors </li></ul></div><div style="display:contents" dir="auto"><ul id="a273804c-ff11-4f14-a5a9-e75a2b2b967a" class="bulleted-list"><li style="list-style-type:disc">However when you want to get an element from the list with a certain index, you need to go through the links to get to the position where you data sits. </li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="b3b8c5b2-ffa6-4a3c-aa8c-2205794dcfc6" class="toggle"><li><details open=""><summary>std::map — similar to dictionary in python </summary><div style="display:contents" dir="auto"><pre id="8a6f3f14-4ec7-4d46-9071-646d3ab9f76f" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;map&gt;
+
+int main() {
+    // Create a map with string keys and int values
+    std::map&lt;std::string, int&gt; myMap;
+
+    // Insert key-value pairs into the map
+    myMap[&quot;apple&quot;] = 10;
+    myMap[&quot;banana&quot;] = 5;
+    myMap[&quot;cherry&quot;] = 15;
+
+    // Access and print values
+    std::cout &lt;&lt; &quot;Value of apple: &quot; &lt;&lt; myMap[&quot;apple&quot;] &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;Value of banana: &quot; &lt;&lt; myMap[&quot;banana&quot;] &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;Value of cherry: &quot; &lt;&lt; myMap[&quot;cherry&quot;] &lt;&lt; std::endl;
+
+    // Check if a key exists
+    if (myMap.find(&quot;banana&quot;) != myMap.end()) {
+        std::cout &lt;&lt; &quot;Key &#x27;banana&#x27; found.&quot; &lt;&lt; std::endl;
+    }
+
+    // Iterate over the map
+    for (const auto&amp; pair : myMap) {
+        std::cout &lt;&lt; &quot;Key: &quot; &lt;&lt; pair.first &lt;&lt; &quot;, Value: &quot; &lt;&lt; pair.second &lt;&lt; std::endl;
+    }
+
+    return 0;
+}</code></pre></div><div style="display:contents" dir="auto"><pre id="3944c544-08b8-4f12-9303-50400a88f012" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;map&gt;
+
+int main() {
+    // Constructor
+    std::map&lt;int, std::string&gt; myMap;
+
+    // Insert elements
+    myMap[1] = &quot;One&quot;;
+    myMap[2] = &quot;Two&quot;;
+    myMap[3] = &quot;Three&quot;;
+
+    // Element access using operator[]
+    std::cout &lt;&lt; &quot;Value of key 2: &quot; &lt;&lt; myMap[2] &lt;&lt; std::endl;
+
+    // Iterators
+    std::cout &lt;&lt; &quot;Map elements: &quot;;
+    for (auto it = myMap.begin(); it != myMap.end(); ++it) {
+        std::cout &lt;&lt; &quot;(&quot; &lt;&lt; it-&gt;first &lt;&lt; &quot;, &quot; &lt;&lt; it-&gt;second &lt;&lt; &quot;) &quot;;
+    }
+    std::cout &lt;&lt; std::endl;
+
+    // Capacity
+    std::cout &lt;&lt; &quot;Is the map empty? &quot; &lt;&lt; (myMap.empty() ? &quot;Yes&quot; : &quot;No&quot;) &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;Size of map: &quot; &lt;&lt; myMap.size() &lt;&lt; std::endl;
+
+    // Modifiers
+    myMap.insert(std::make_pair(4, &quot;Four&quot;));
+    myMap.erase(3);
+
+    // Lookup
+    if (myMap.count(2) &gt; 0) {
+        std::cout &lt;&lt; &quot;Key 2 exists in the map.&quot; &lt;&lt; std::endl;
+    }
+
+    auto it = myMap.find(1);
+    if (it != myMap.end()) {
+        std::cout &lt;&lt; &quot;Value of key 1: &quot; &lt;&lt; it-&gt;second &lt;&lt; std::endl;
+    }
+
+    // Clear
+    myMap.clear();
+
+    // Size after clearing
+    std::cout &lt;&lt; &quot;Size of map after clear: &quot; &lt;&lt; myMap.size() &lt;&lt; std::endl;
+
+    return 0;
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2a23b644-4ccd-4fdf-954b-8d231c52beae" class="toggle"><li><details open=""><summary>Graphs concepts </summary><div style="display:contents" dir="auto"><ul id="310835c4-5c5f-4056-aa6b-687d096d91b8" class="bulleted-list"><li style="list-style-type:disc">graph: a data structure containing<div style="display:contents" dir="auto"><ul id="7ea879c9-d157-4cdc-bebb-9bb501d1e71b" class="bulleted-list"><li style="list-style-type:circle">A set of vertices V (or called nodes)</li></ul></div><div style="display:contents" dir="auto"><ul id="f1679de6-2817-4628-bed3-cfa741a6e124" class="bulleted-list"><li style="list-style-type:circle">A set of edges E (sometimes called arcs)</li></ul></div><div style="display:contents" dir="auto"><ul id="2413a077-a15e-4188-a9a0-35520736e10f" class="bulleted-list"><li style="list-style-type:circle">Graph G = (V,E)</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="3fcd551b-f228-4ab4-b8bf-cc9cdd65c06e" class="bulleted-list"><li style="list-style-type:disc">expression of a graph<div style="display:contents" dir="auto"><ul id="2ff5033f-02d0-4350-b032-608d9d660289" class="bulleted-list"><li style="list-style-type:circle">V = {a,b,c,d}</li></ul></div><div style="display:contents" dir="auto"><ul id="bf560907-ec9a-426d-b99a-012656bd668a" class="bulleted-list"><li style="list-style-type:circle">E = {(a,c), (c,b), (c,d), (bd)}</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1762c7f1-143d-4d58-98d2-50707804476f" class="bulleted-list"><li style="list-style-type:disc">Degree: how many edges are connected to a vertices  — how many degrees the vertices have</li></ul></div><div style="display:contents" dir="auto"><ul id="5171dd08-3fd9-4a79-b19e-8cce486a03d2" class="bulleted-list"><li style="list-style-type:disc">Path: a path from vertex a to b is a sequence of edges that can be followed starting from a to reach b<div style="display:contents" dir="auto"><ul id="258d24e7-ad59-45e2-bde4-8df7e8046352" class="bulleted-list"><li style="list-style-type:circle">can be represented as vertices visited, or edges taken </li></ul></div><div style="display:contents" dir="auto"><ul id="1767ce42-be0c-4e19-840e-6fa0bd260a36" class="bulleted-list"><li style="list-style-type:circle">Path length: number of vertices or edges contained in the path </li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="71627d18-dee2-447d-ad22-77930349b039" class="bulleted-list"><li style="list-style-type:disc">Cycle: a path that begins and ends at the same node. {V,X,Y,U,V}</li></ul></div><div style="display:contents" dir="auto"><ul id="fda91558-d817-4fcf-9f83-4ca11a25ae5b" class="bulleted-list"><li style="list-style-type:disc">Loop: an edge directly from a node to itself (many graphs don’t allow loops)</li></ul></div><div style="display:contents" dir="auto"><ul id="bd8d026a-81f2-488f-bdcf-63f205c07c9a" class="bulleted-list"><li style="list-style-type:disc">Weighed graph: edges have numbers associated with them </li></ul></div><div style="display:contents" dir="auto"><ul id="47cf1ab2-8a6d-469b-bd88-630362d698cb" class="bulleted-list"><li style="list-style-type:disc">Directed graph: edges are one-way connection </li></ul></div><div style="display:contents" dir="auto"><ul id="5fff4fee-7851-4394-82a4-adcae9010b21" class="bulleted-list"><li style="list-style-type:disc">Connected: one vertex can reach any other nodes through a sequence of edges </li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="af0c9ad5-cf07-419e-98e0-40d1166b05a9" class="toggle"><li><details open=""><summary>Basic Graph </summary><div style="display:contents" dir="auto"><pre id="0ba74fdb-2ac1-4006-84be-5ae25d4daee9" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"></code></pre></div><div style="display:contents" dir="auto"><p id="acc51e3a-8346-4fae-9ca6-a6be01369ab7" class="">
+</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="42e3f3a4-7650-49a9-8368-14fbd286c89a" class="toggle"><li><details open=""><summary>Cstring and std::string</summary><div style="display:contents" dir="auto"><ul id="48bdfdb8-e1f7-421a-afdc-1c6cd9f28e21" class="bulleted-list"><li style="list-style-type:disc">to define string in c<div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="31ee8fc5-477b-4fef-93a3-d3dd0b663ac9" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">const char* a = &quot;hello&quot;;
+// it is illegal to change a certain character in the string 
+a[2] = &#x27;a&#x27;;  // this will raise an erro </code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="c826f953-793c-4ca1-9642-427b83d09c9c" class="bulleted-list"><li style="list-style-type:disc">string is basically an array of characters ending with 0 (numerical 0)<div style="display:contents" dir="auto"><pre id="37ab4e54-76a6-4661-91b2-5c53942582de" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">std::string a =&quot;name&quot;; // when you use double quote, it is actually the same as
+// const char* (a pointer)</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="69ec3889-8d4f-49e5-b4d8-a3db8126a49a" class="bulleted-list"><li style="list-style-type:disc">In cpp, you can define string as follows:<div style="display:contents" dir="auto"><pre id="f16e1d21-f342-4815-bfc0-2a81f6c546c4" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">std::string myString = std::string(&quot;bitgen_mx200&quot;);
+std::string myString = &quot;bitgen_mx200&quot;;
+	//  usng the first implementation makes the type to be defined more consistency and explict
+//compare with 
+const char* cString = &quot;bitgen_mx200&quot;;
+std::string myString = std::string(cString); // Ensuring that we are working with a string</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="156215b8-5685-4500-b3dc-3f250c629b64" class="toggle"><li><details open=""><summary>file stream in c++</summary><div style="display:contents" dir="auto"><ul id="c31cdea5-a6c9-4fd2-abe0-ba469a1bea58" class="toggle"><li><details open=""><summary>what are files and streams</summary><div style="display:contents" dir="auto"><ul id="a0043c53-70c9-4895-b3ff-0fff3a4e5d81" class="bulleted-list"><li style="list-style-type:disc">files are used to store data permanently </li></ul></div><div style="display:contents" dir="ltr"><figure id="c4c9018b-b696-4dc2-a390-9c153af4e68b" class="image"><a href="C++/Untitled.png"><img style="width:627.96875px" src="C++/Untitled.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="d8b6c1f2-c236-4cee-a967-b9c2a4fe8ec4" class="image"><a href="C++/Untitled%201.png"><img style="width:619.984375px" src="C++/Untitled%201.png"/></a></figure></div><div style="display:contents" dir="auto"><pre id="71c5fdc8-31bd-4b9f-ac68-a620f3147a58" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"># include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+// write conetnts into a file 
+int main(){
+	char arr[100];
+	cout&lt;&lt;&quot;enter your name and age&quot;：
+	cin.getline(arr,100); // take the entire line as the input 
+	
+	ofstream myfile(&quot;xyz.txt&quot;, ios::app); // app means append mode
+	//myfile.open();
+	myfile &lt;&lt; arr：
+	myfile.close();
+	cout &lt;&lt; &quot;file write operation performed&quot;
+	
+// read contents out from a file 
+	ifstream readedfile(&quot;xyz.txt&quot;); // initialzing constructor 
+	readedfile.get(arr, 100); // 100 is the size
+	// or 
+	readedfile.getline(arr, 100);
+	readedfile.close();
+
+// fstream can perform both input and output 
+	fstream myfile(&quot;xyz.txt&quot;, ios::out||ios:app); // in; qpp;
+
+}</code></pre></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="9db01516-198e-46a1-943a-80dbb53ea461" class="toggle"><li><details open=""><summary>virtual functions </summary><div style="display:contents" dir="auto"><p id="2543de16-356d-4fb3-8631-b565c3ca8e81" class="">overide methods in subclass </p></div><div style="display:contents" dir="auto"><pre id="87f8e851-35cc-45f6-9b53-18ccad937418" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all"></code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2ddeaaee-5fad-4dca-ac31-116ce84b032a" class="toggle"><li><details open=""><summary>Array</summary><div style="display:contents" dir="auto"><ul id="16d2a790-464a-4321-9f53-4cd8bb69b7b4" class="bulleted-list"><li style="list-style-type:disc">array is generally having multiple variables in one variable<div style="display:contents" dir="auto"><pre id="f29c021f-6f77-416a-8f6e-10fc0a52cd21" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int example[5]; // example is a pointer 
+int* ptr = example; 
+
+example[2] = 0;
+// equals to the following operation
+*(ptr + 2) = 0;
+// it further equals to 
+*(int*) ((char*)ptr +8) =6;</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f086fb66-cc9a-4d54-a1f1-f82cc9574f5c" class="bulleted-list"><li style="list-style-type:disc">different definition of arrays<div style="display:contents" dir="auto"><pre id="4f01e01a-681e-410f-a599-a7745bbad203" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int* another = new int[5];
+
+delete[] another </code></pre></div><div style="display:contents" dir="auto"><ul id="cae46c99-0631-4727-8dfc-589ba1657ac3" class="bulleted-list"><li style="list-style-type:circle">the difference is in their life time. int example[5] exists in stack. When you meet the curly brace at the end, it will be destroyed automatically. int =* another will exist in the heap (Through out the whole program). We need to delete it after use</li></ul></div><div style="display:contents" dir="auto"><ul id="eee08802-4851-4fde-977d-b98079e50a36" class="bulleted-list"><li style="list-style-type:circle"><strong>Stack is a linear data structure whereas Heap is a hierarchical data structure</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="20894bcb-29c7-4c00-b528-176d91778024" class="bulleted-list"><li style="list-style-type:circle">if you want to use array that defined only in that function, you have to use the new keyword and then delete it later after use</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="8592a345-710f-4e51-ae8b-d9f77507716c" class="bulleted-list"><li style="list-style-type:disc">The size <div style="display:contents" dir="auto"><pre id="5717c6ca-d9d7-41b0-adea-9c385738f4bd" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int a[5];
+int count = sizeof(a) / sizeof(int)
+// cout is the number of elements in a </code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="3173ba92-a9e0-498c-b904-2f7916526a55" class="bulleted-list"><li style="list-style-type:disc">It is better to manage the size by yourself. <div style="display:contents" dir="auto"><pre id="99372c58-d412-4082-9b5e-2a5994c6045b" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">static const int arrsize = 5;
+int example[arrsize];</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2332165f-7138-4125-ae7d-95251ce62fff" class="bulleted-list"><li style="list-style-type:disc">In c++ 11, we can use built-in array <div style="display:contents" dir="auto"><pre id="2ae5398d-a3d7-431d-9e79-57606fb14e52" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;array&gt;
+
+std::array&lt;int, 5&gt; a;
+a.size();</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="adb046eb-344a-468f-b73a-2aed9e254def" class="toggle"><li><details open=""><summary>Stack vs Heap </summary><div style="display:contents" dir="auto"><ol type="1" id="e0afae2b-9c4f-4c8a-aa34-46639bd8c605" class="numbered-list" start="1"><li><strong>Stack:</strong><div style="display:contents" dir="auto"><ul id="eb0db6fd-ebb0-4ac7-b8dd-39ef81629c45" class="bulleted-list"><li style="list-style-type:disc">The stack is a specific region of memory used for function call management and local variable storage.</li></ul></div><div style="display:contents" dir="auto"><ul id="e128e5c1-9a05-4ce4-909e-7807eeca961f" class="bulleted-list"><li style="list-style-type:disc">It operates in a Last-In, First-Out (LIFO) manner, where the last item placed on the stack is the first one removed.</li></ul></div><div style="display:contents" dir="auto"><ul id="86ef8c69-3e0c-4e26-b19f-4941c2e98e9a" class="bulleted-list"><li style="list-style-type:disc">The stack is managed automatically by the compiler and is typically smaller in size compared to the heap.</li></ul></div><div style="display:contents" dir="auto"><ul id="ddb58adc-39c5-448d-a86c-f912c8e6ad47" class="bulleted-list"><li style="list-style-type:disc">It&#x27;s used for managing function call information and local variables with a limited scope.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="dc4c181c-bd73-4ad4-9fa3-20cc47747c5b" class="numbered-list" start="2"><li><strong>Heap:</strong><div style="display:contents" dir="auto"><ul id="6091b78c-dd98-4ed6-bae4-2b68c8e99937" class="bulleted-list"><li style="list-style-type:disc">The heap is a different region of memory used for dynamic memory allocation.</li></ul></div><div style="display:contents" dir="auto"><ul id="c1f45fc9-47ed-4c06-b43e-fa752d4e6421" class="bulleted-list"><li style="list-style-type:disc">It provides a pool of memory from which the programmer can allocate and deallocate memory as needed.</li></ul></div><div style="display:contents" dir="auto"><ul id="2a6f4228-7d8e-4c5e-aca8-580607b6d8d2" class="bulleted-list"><li style="list-style-type:disc">Memory on the heap is not managed automatically; the programmer is responsible for allocating and deallocating memory.</li></ul></div><div style="display:contents" dir="auto"><ul id="e2569bd6-72d7-463c-ba7e-9dfd65d5b386" class="bulleted-list"><li style="list-style-type:disc">The heap is typically larger than the stack and can hold data with longer lifespans.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><p id="b0113e5d-08f7-4c6b-a95e-42080fcf8662" class="">The stack and heap are independent and serve different purposes in a program. They are not physically nested within each other. In fact, they may be located at different addresses in memory.</p></div><div style="display:contents" dir="auto"><p id="cc31fc37-eed5-4488-b5dc-192dc1bc0753" class="">While they coexist within the memory space of a program, they operate as separate memory regions with their own distinct behaviors and usage patterns.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="8a6f313c-ac03-450e-a494-a4c74d351eaa" class="toggle"><li><details open=""><summary>Pointers and dynamic memory allocation</summary><div style="display:contents" dir="auto"><ul id="806bdc6f-e5b0-4094-88ac-94b597c82439" class="bulleted-list"><li style="list-style-type:disc">There are four types of application’s memory <div style="display:contents" dir="auto"><ul id="d00d36a9-4598-491d-9167-b7acd22ddb49" class="bulleted-list"><li style="list-style-type:circle">Heap: </li></ul></div><div style="display:contents" dir="auto"><ul id="003ce34a-b616-4a25-8578-86768b2dd0ed" class="bulleted-list"><li style="list-style-type:circle">Stack: store local variables used in function calls</li></ul></div><div style="display:contents" dir="auto"><ul id="84088790-38f3-4d57-9a4b-d39efad761bb" class="bulleted-list"><li style="list-style-type:circle">Static/Global: store global variables</li></ul></div><div style="display:contents" dir="auto"><ul id="4fe71455-799d-4459-9131-d5346efa23fa" class="bulleted-list"><li style="list-style-type:circle">Code(Text): Instructions</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="8683ba4b-ef1a-4836-b744-7ae63413f834" class="bulleted-list"><li style="list-style-type:disc">The last three types of memory won’t grow as the program runs. <div style="display:contents" dir="ltr"><figure id="51b94534-c853-4fff-8551-a1d20b489bc3" class="image"><a href="C++/Untitled%202.png"><img style="width:528px" src="C++/Untitled%202.png"/></a></figure></div></li></ul></div><div style="display:contents" dir="auto"><ul id="070c3a3d-123a-40ea-bc94-9d6c648f3896" class="bulleted-list"><li style="list-style-type:disc">total is decalered outside of main function, therefore it is a global variable </li></ul></div><div style="display:contents" dir="auto"><ul id="44e7eec6-2153-494a-a380-6f5303386cbf" class="bulleted-list"><li style="list-style-type:disc">Our program for example will assign 1 MB space for stack calling. If the stack call exceeds the memory space assigned to it, the program will crash and show stack overflow</li></ul></div><div style="display:contents" dir="auto"><ul id="47da3a7e-62a2-49f6-ad1e-962c8704b5d2" class="bulleted-list"><li style="list-style-type:disc">Heap is a solution for us if we want to store large local variables in a function call. Heap is also called the free store of memory. We can view it as a large pool of memory for us to use. Heap is also called dynamic memory and using heap is reffered to as dynamic memory allocation. It is not the same thing as the heap data-structure</li></ul></div><div style="display:contents" dir="auto"><ul id="05338ddc-dd86-42f8-a44d-34a29f1fe99a" class="bulleted-list"><li style="list-style-type:disc">To use heap, we need to know the following things:<div style="display:contents" dir="auto"><ul id="468b2f0e-ac90-47b4-a069-c9e5a894bed0" class="bulleted-list"><li style="list-style-type:circle">In C:<div style="display:contents" dir="auto"><pre id="511041a4-37c3-4eaa-a648-7143f4038069" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">malloc
+calloc
+realloc
+free</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="43d8f693-c0fe-4b38-8b07-c21503f47dc6" class="bulleted-list"><li style="list-style-type:circle">In C++<div style="display:contents" dir="auto"><pre id="b62fb4d3-081b-4f26-ac41-0ab0711cf120" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">new 
+delete</code></pre></div></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1a0a8f38-ad6a-4b4e-9bf5-e4a741e134b8" class="bulleted-list"><li style="list-style-type:disc">In C<div style="display:contents" dir="ltr"><figure id="4b334f72-d6e8-4c1b-b5fc-71697e1140e7" class="image"><a href="C++/Untitled%203.png"><img style="width:576px" src="C++/Untitled%203.png"/></a></figure></div><div style="display:contents" dir="auto"><pre id="f0fcae03-e09b-485f-8f66-c7b858003432" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// should include header file 
+#include &lt;mem.h&gt;
+// For a single variable
+int* p = (int*) malloc (sizeof(int);
+// For an array with size 3
+int* p = (int*  malloc (sizeof(int)*3);
+// Alternative way of allocating memory 
+int *p = (int *) calloc(3, sizeof(int)); // In this way, it will set their initial 
+//values to zero instead of a random number </code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="09b8bac6-a791-4920-8b5e-a6071b769b40" class="bulleted-list"><li style="list-style-type:disc">In C++<div style="display:contents" dir="ltr"><figure id="2078dac5-d1cc-4934-be85-65a9d82a2081" class="image"><a href="C++/Untitled%204.png"><img style="width:240px" src="C++/Untitled%204.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="e99b3fd1-06db-4b9e-95db-5c02cb79743a" class="">delete [ ] will free the entire block of memory that was allocated with new not just the first element </p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2f637a0b-5380-46fa-8af0-e3ac9e0cc381" class="bulleted-list"><li style="list-style-type:disc">dynamically allocate memory on heap for type T</li></ul></div><div style="display:contents" dir="auto"><pre id="8bb3346b-ad75-4403-a164-bad0fa4119dd" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">T* array = new T[10];
+// here T[ ] is a type cast that tells the compiler to treat the dynamically allocated
+// block of memory as an array of objects of type &quot;T&quot;</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3f02f004-8f3b-4717-bb65-a64909b36a5e" class="toggle"><li><details open=""><summary>About Memset </summary><div style="display:contents" dir="auto"><ul id="97d693ca-46d3-49de-84e9-defdd6186cc0" class="bulleted-list"><li style="list-style-type:disc">used as assigning values to a whole chunck of memory </li></ul></div><div style="display:contents" dir="auto"><ul id="7b4367f2-3797-4470-bd54-096675ee886e" class="bulleted-list"><li style="list-style-type:disc">before using memset <div style="display:contents" dir="ltr"><figure id="342ced7b-9143-4013-915b-a4663f59ac41" class="image"><a href="C++/Untitled%205.png"><img style="width:480px" src="C++/Untitled%205.png"/></a></figure></div></li></ul></div><div style="display:contents" dir="auto"><ul id="26bdc440-e0c5-4fec-9bd9-fa6a8dcdf10d" class="bulleted-list"><li style="list-style-type:disc">After using memset <div style="display:contents" dir="ltr"><figure id="f9b773b0-832e-4510-9655-d779f4e5a41c" class="image"><a href="C++/Untitled%206.png"><img style="width:480px" src="C++/Untitled%206.png"/></a></figure></div></li></ul></div><div style="display:contents" dir="auto"><ul id="9ec7451e-8b3d-4c21-99ea-6bf6278bbe8f" class="bulleted-list"><li style="list-style-type:disc">Partially assign values to a memory chunck<div style="display:contents" dir="ltr"><figure id="1d646d59-11f8-47a4-9dac-913a0f7cf698" class="image"><a href="C++/Untitled%207.png"><img style="width:528px" src="C++/Untitled%207.png"/></a></figure></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="69c6d936-59be-4d1d-b2ec-5648afedc0b6" class="toggle"><li><details open=""><summary>Pointers as function returns </summary><div style="display:contents" dir="auto"><ul id="51409545-0238-4ce2-906c-23e1a662a930" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="f63fd6f7-16b6-41f5-bddf-701a04eb24c3" class="toggle"><li><details open=""><summary>std::queue &amp; std::dequeue</summary><div style="display:contents" dir="auto"><ul id="bc234b75-387f-4f0e-87d4-b61a81aa3b48" class="toggle"><li><details open=""><summary>std::queue</summary><div style="display:contents" dir="auto"><pre id="3edfd4fa-6d0f-4ef5-a58c-4e3b748820a9" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">#include &lt;queue&gt;
+
+std::queue&lt;int&gt; myQueue;
+
+myQueue.push(42);         // Insert an element at the back
+myQueue.push(10);
+int frontElement = myQueue.front();     // Access the front element
+myQueue.pop();            // Remove the front element</code></pre></div><div style="display:contents" dir="auto"><p id="795d6655-04db-49b0-94f7-266cc591a081" class=""><strong>Operations</strong>: The main operations supported by <code><strong>std::queue</strong></code> are:<div class="indented"><div style="display:contents" dir="auto"><ul id="b0df7ac1-d314-4f9d-9f81-254b446d15a0" class="bulleted-list"><li style="list-style-type:disc"><code><strong>push(value)</strong></code>: Inserts an element at the back of the queue.</li></ul></div><div style="display:contents" dir="auto"><ul id="c738ce00-016e-45f1-bca9-09c1f28bdde3" class="bulleted-list"><li style="list-style-type:disc"><code><strong>pop()</strong></code>: Removes the element at the front of the queue.</li></ul></div><div style="display:contents" dir="auto"><ul id="e81e9e3b-bab4-4363-8637-fca2680a9bc3" class="bulleted-list"><li style="list-style-type:disc"><code><strong>front()</strong></code>: Returns a reference to the element at the front of the queue.</li></ul></div><div style="display:contents" dir="auto"><ul id="a70e0f18-658d-4e05-a109-01d7bbaec719" class="bulleted-list"><li style="list-style-type:disc"><code><strong>back()</strong></code>: Returns a reference to the element at the back of the queue.</li></ul></div><div style="display:contents" dir="auto"><ul id="b4ab928f-5802-4693-999d-2e1567b700b3" class="bulleted-list"><li style="list-style-type:disc"><code><strong>empty()</strong></code>: Checks if the queue is empty.</li></ul></div><div style="display:contents" dir="auto"><ul id="ef47bac6-71ae-4050-a73f-d014377c7974" class="bulleted-list"><li style="list-style-type:disc"><code><strong>size()</strong></code>: Returns the number of elements in the queue.</li></ul></div></div></p></div><div style="display:contents" dir="auto"><ul id="523b5ede-71b5-4ffb-9b23-bb2b45c16db7" class="bulleted-list"><li style="list-style-type:disc"><strong>Underlying Container</strong>:<div style="display:contents" dir="auto"><ul id="d339e00e-46aa-42e1-b552-2d1d087a654a" class="bulleted-list"><li style="list-style-type:circle"> By default, <code><strong>std::queue</strong></code> uses <code><strong>std::deque</strong></code> as its underlying container, but you can specify a different container type as the second template argument if needed. For example, <code><strong>std::queue&lt;int, std::vector&lt;int&gt;&gt;</strong></code> would use <code><strong>std::vector</strong></code> as the underlying container.</li></ul></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="4cb8d882-5d08-40d5-820b-3bd2874294cf" class="toggle"><li><details open=""><summary>std::dequeue</summary><div style="display:contents" dir="auto"><ul id="f666622f-ce2c-40fd-b835-19cf3ce5ffa4" class="bulleted-list"><li style="list-style-type:disc">declaration<div style="display:contents" dir="auto"><pre id="7918af2a-69ba-4f2f-95ca-b1dfc1ef1231" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">#include &lt;deque&gt;
+
+std::deque&lt;int&gt; myDeque;</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="3f9aa1a4-259d-4e72-851b-30708ca33ef3" class="bulleted-list"><li style="list-style-type:disc">insertion and removal <div style="display:contents" dir="auto"><pre id="656572ab-9874-4b38-a3db-33b4b8636c22" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">myDeque.push_back(42);      // Insert an element at the back
+myDeque.push_front(10);     // Insert an element at the front
+int lastElement = myDeque.back();   // Access the last element
+myDeque.pop_front();        // Remove the first element</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="caf49623-ac30-4ac8-8b21-6c70a2a9f6d5" class="bulleted-list"><li style="list-style-type:disc">random access <div style="display:contents" dir="auto"><pre id="7726c771-1917-4eee-8bd6-e9d935b50f79" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">int element = myDeque[2];    // Access the element at index 2
+myDeque.at(5) = 100;         // Modify the element at index 5</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="a1466e76-e35a-4556-925c-cafe44b1dfe0" class="bulleted-list"><li style="list-style-type:disc">iterators<div style="display:contents" dir="auto"><pre id="978e8050-a272-4361-a905-70671a59ceb6" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">std::deque&lt;int&gt;::iterator it = myDeque.begin();    // Iterator pointing to the beginning
+std::deque&lt;int&gt;::iterator endIt = myDeque.end();   // Iterator pointing past the end
+for (; it != endIt; ++it) {
+    // Process each element
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="f53f3ce3-1b12-4a72-821a-4ecf89ec5b7d" class="bulleted-list"><li style="list-style-type:disc">size and capacity <div style="display:contents" dir="auto"><pre id="1128386e-951c-4d58-a33c-1efcbe059e7e" class="code code-wrap"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">size_t size = myDeque.size();             // Number of elements in the deque
+bool isEmpty = myDeque.empty();           // Check if the deque is empty
+size_t capacity = myDeque.capacity();     // Number of elements the deque can hold</code></pre></div></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="cda4cdd2-7975-44ee-972f-54a4db21372b" class="toggle"><li><details open=""><summary>static data member and static member function in c++</summary><div style="display:contents" dir="auto"><ul id="ac94e262-80a4-4b4d-b1bc-6b59d0886ea8" class="bulleted-list"><li style="list-style-type:disc">normal variable belongs to the class object while static variable belongs to the global area and it should be defined externally in cpp file (declared in .h file)<div style="display:contents" dir="auto"><pre id="8a37655a-de8a-4818-ad14-47208faf2922" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class Base{
+	public:
+		int x;
+		static int y;	
+		void printall(){std::cout &lt;&lt; x &lt;&lt; y &lt;&lt;std::endl;} // no problem 
+		static void printy(){std::cout &lt;&lt; x &lt;&lt;y &lt;&lt; std::endl;} // shows error
+		static void printy(){std::cout &lt;&lt; y &lt;&lt; std::endl;} // no problem
+ };
+int Base::y;  // definition here. create a memory space to hold global value y
+int main(){
+	Base b1;
+	b1.x = 10;
+	b1.y = 20;
+	Base b2;
+	b2.x = 20;
+	b2.y = 40;
+	std::cout &lt;&lt; b1.x &lt;&lt; std::endl; // 10
+	std::cout &lt;&lt; b2.x &lt;&lt; std::endl; // 20
+	std::cout &lt;&lt; b1.y &lt;&lt; std::endl; // 20
+	std::cout &lt;&lt; b2.y &lt;&lt; std::endl; // 40
+	// here b2.y and b1.y are indeed Base::y, they share the same memory space
+	return 0;
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="e8adb3df-7175-48fc-9f04-b5cf9f0281c2" class="bulleted-list"><li style="list-style-type:disc">static function can only access static variable, while normal function can access both normal variable and static variable<div style="display:contents" dir="auto"><pre id="5d153be2-d321-4a85-a96f-1c3cd16933f0" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">	class Base{
+	public:
+		int x;
+		static int y;	
+		void printall(){std::cout &lt;&lt; x &lt;&lt; y &lt;&lt;std::endl;} // no problem 
+		static void printy(){std::cout &lt;&lt; x &lt;&lt;y &lt;&lt; std::endl;} // shows error
+		static void printy(){std::cout &lt;&lt; y &lt;&lt; std::endl;} // no problem
+ };
+int Base::y;  // definition here. create a memory space to hold global value y
+int main(){
+	Base b1;
+	b1.x = 10;
+	b1.y = 20;
+	Base b2;
+	b2.x = 20;
+	b2.y = 40;
+	b1.printall();
+	b1.printy();
+	// b1.printy() can be written as Base::printy()
+	return 0;
+}</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="713d11fc-033b-429a-b69c-da7b9e029705" class="toggle"><li><details open=""><summary>const in class</summary><div style="display:contents" dir="auto"><pre id="31732e29-ffbe-4ef1-ae9a-77ed91c09f05" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class MyClass {
+private: // or public:
+    int x;
+    mutable int y;  // &#x27;mutable&#x27; allows modification in a const member function
+
+public:
+    int test() const {
+        x = 5;  // Error: Cannot modify non-mutable member in a const function
+        y = 5;  // OK: &#x27;mutable&#x27; allows modification in a const function
+        return 42; // Return a constant integer
+    }
+};</code></pre></div><div style="display:contents" dir="auto"><pre id="13e6695e-fe41-4104-876a-93484b963cb5" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+
+class test{
+	public:
+	  int x;
+	  int y;
+	public:
+	  const int&amp; test_func(int&amp; a, int&amp; b) const {
+	          std::cout &lt;&lt; &quot;x is: &quot;&lt;&lt;x;
+	          x = a; // the second const doesn&#x27;t allow modification of the variable x
+	          std::cout &lt;&lt; &quot;after mod, x is: &quot; &lt;&lt; x&lt;&lt;std::endl;
+	          return x;               }
+};
+int main(){
+    int a = 1;
+    int b = 2;
+    test t;
+    const int&amp; value = t.test_func(a,b); 
+		// value now share the same address with internal x
+		// The first const doesn&#x27;t allow modification of the value
+    value = 23;
+</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="1d78ba0d-e12d-4b44-b2f2-ecd423a98e65" class="toggle"><li><details open=""><summary>constant data member in class</summary><div style="display:contents" dir="auto"><ul id="d79a5b77-e83b-4b71-a3d2-4117c1356515" class="bulleted-list"><li style="list-style-type:disc">A constant data member in a class is a member variable whose value cannot be changed after it is initialized. This means that once a constant data member is assigned a value, it cannot be modified throughout the lifetime of the object.</li></ul></div><div style="display:contents" dir="auto"><ul id="1f2f1bd7-d06c-4507-8cde-2a2288299767" class="bulleted-list"><li style="list-style-type:disc">Initialize constant data member internally<div style="display:contents" dir="auto"><pre id="9c149471-1cdb-4acc-989a-f4e8588428fc" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+
+class test{
+	const float pi = 3.14;
+	int r;
+	public:
+		test(float a) {r = a;}
+		float get_area(){return pi*r*r;}
+};
+int main(){
+	test t(2);
+	std::cout &lt;&lt; t.get_area() &lt;&lt; std::endl;
+ 	return 0;
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="d8619300-d90c-4cc4-9d67-a3813dc9265f" class="bulleted-list"><li style="list-style-type:disc">you can initialize constant data member in class externally using initialization list. Once pi is initialized, it can not be changed <div style="display:contents" dir="auto"><pre id="82c9b858-34d8-4572-875c-9df873ee8d15" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+
+class test{
+	const float pi;
+	int r;
+	public:
+		test(float a, float b):pi(b),r(a) {}
+		float get_area(){return pi*r*r;}
+};
+int main(){
+	test t(2, 3.14); 
+	std::cout &lt;&lt; t.get_area() &lt;&lt; std::endl;
+		
+ 	return 0;
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="c76354e3-a622-4384-8dc9-a9f054ebf656" class="bulleted-list"><li style="list-style-type:disc">if you try to reset constant variable, it will raise error <div style="display:contents" dir="auto"><pre id="3a444ca6-8e98-4a75-a035-668979f58ed1" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// error: assignment of read-only member ‘test::pi’
+#include &lt;iostream&gt;
+
+class test{
+	const float pi;
+	int r;
+	public:
+		test(float a, float b):pi(b),r(a) {}
+		float get_area(){return pi*r*r;}
+		void resetpi(){pi = 2;}
+};
+int main(){
+	test t(2, 3.14);
+	t.resetpi();
+	std::cout &lt;&lt; t.get_area() &lt;&lt; std::endl;
+		
+ 	return 0;
+}</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="40833aad-e13e-4414-bae0-6338c034c02d" class="toggle"><li><details open=""><summary>constexpr</summary><div style="display:contents" dir="auto"><ul id="28212516-5c7f-43de-8d59-0ff750e02bbd" class="bulleted-list"><li style="list-style-type:disc"><code><strong>constexpr</strong></code>: This keyword indicates that the value can be evaluated at compile time. In this context, it means that the pointer and its value can be determined at compile time, and it will not change during runtime.</li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="8f966f12-b0a0-47f8-851f-e51a25388819" class="toggle"><li><details open=""><summary>optimized way of using vectors </summary><div style="display:contents" dir="auto"><ul id="f93e38a2-fe1d-4e5c-928b-28ff393c421d" class="bulleted-list"><li style="list-style-type:disc">vectors: linkedlist + array <div style="display:contents" dir="auto"><ul id="be0bd285-ce1d-45a5-9a4c-91e217882b3a" class="bulleted-list"><li style="list-style-type:circle">linkedlist: can grow dynamically; but when you want to access a specific element, you need to traverse the link</li></ul></div><div style="display:contents" dir="auto"><ul id="7b4faf26-b7a5-43b3-a5ed-105046e266d7" class="bulleted-list"><li style="list-style-type:circle">array: O(1) access time for any elements; but its size is fixed when it is defined </li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="db294bcc-73e9-4f4e-973f-28d099c00506" class="bulleted-list"><li style="list-style-type:disc">demonstration of the dynamically allocation of memory address while pushing elements in the vector <div style="display:contents" dir="auto"><pre id="6c67cf7d-0c86-4b2e-a682-1a4757fd6e44" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+
+int main(){
+	vector&lt;int&gt; Vec;
+	for (int i = 0 ; i &lt; 10 ; i++){}
+	
+	return 0;
+}</code></pre></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="7eab9710-78ab-432f-aa3f-787234b4e365" class="toggle"><li><details open=""><summary>string processing </summary><div style="display:contents" dir="auto"><ul id="0f9286a5-88d5-4b8b-b11e-738939d966c0" class="toggle"><li><details open=""><summary>find_first_not_of  &amp; find_last_not_of</summary><div style="display:contents" dir="auto"><pre id="42c87789-f7aa-41a5-870a-be2de0fa7e0f" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int main() 
+{ 
+    string str1(&quot;Hello World!&quot;); 
+    string str2(&quot;GeeksforGeeks&quot;); 
+   
+    cout &lt;&lt; &quot;Original String : &quot; &lt;&lt; str1 &lt;&lt; endl; 
+    cout &lt;&lt; &quot;String to be looked in : &quot; &lt;&lt; str2 &lt;&lt; endl; 
+    find_first_not_ofDemo(str1, str2); 
+    
+    return 0; 
+}
+
+/* The answer shows the first character in str1 but not in str2: 
+Original String : Hello World!
+String to be looked in : GeeksforGeeks
+First unmatched character : H */</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="873e0d13-a4e3-4289-9c8e-3d889224c81d" class="toggle"><li><details open=""><summary>find and substr</summary><div style="display:contents" dir="auto"><pre id="dde3c336-693b-4252-9908-2b0d0511954a" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">int main()
+{
+    // Take any string
+    string s = &quot;dog:cat&quot;;
+ 
+    // Find position of &#x27;:&#x27; using find()
+    int pos = s.find(&quot;:&quot;);
+ 
+    // Copy substring after pos
+    string sub = s.substr(pos + 1);
+ 
+    // prints the result
+    cout &lt;&lt; &quot;String is: &quot; &lt;&lt; sub;
+ 
+    return 0;
+}
+
+
+/* The output is:
+String is: cat
+*/</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="28509031-f5a7-4cb5-a902-a84e9712c30b" class="toggle"><li><details open=""><summary>std::string::npos</summary><div style="display:contents" dir="auto"><ul id="e6a3eb29-ca1b-4bd4-89af-a0e271e84869" class="bulleted-list"><li style="list-style-type:disc">It is a <a href="https://www.geeksforgeeks.org/constants-in-c-cpp/"><strong>constant</strong></a> <a href="https://www.geeksforgeeks.org/static-data-members-c/"><strong>static member</strong></a> value with the highest possible value for an element of type <a href="https://www.geeksforgeeks.org/size_t-data-type-c-language/"><strong>size_t</strong></a>.</li></ul></div><div style="display:contents" dir="auto"><ul id="a107655b-ef30-4946-be58-3bfc2ad80729" class="bulleted-list"><li style="list-style-type:disc">It actually means until the end of the <a href="https://www.geeksforgeeks.org/string-data-structure/"><strong>string</strong></a>.</li></ul></div><div style="display:contents" dir="auto"><ul id="65bcd69b-4ca9-4375-898c-95ecde0b5778" class="bulleted-list"><li style="list-style-type:disc">It is used as the value for a length parameter in the <a href="https://www.geeksforgeeks.org/string-data-structure/"><strong>string</strong></a>’s member functions.</li></ul></div><div style="display:contents" dir="auto"><ul id="32d048fc-71a5-4a90-aa74-959bc089c1e4" class="bulleted-list"><li style="list-style-type:disc">As a return value, it is usually used to indicate no matches.</li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="f4ac0634-9402-4c6f-b214-3781951cee12" class="toggle"><li><details open=""><summary>find multiple occurrences of a substring </summary><div style="display:contents" dir="auto"><pre id="3f09d1b9-9993-418b-a9f3-e6b1c8114f5a" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">size_t found = data_.find(delim); 
+while(std::string:npos != found){
+	anchor.push_back(found); // this found is obtained from previous call
+	found = data_.find(delim, found+1); 
+	// if you write data_.find(dilim), you will repeat previous call 
+	// if you write data_.find(delim, found+1); you will start searching from the 
+	//previous ending 
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="89579327-e4f9-48b5-92db-8c62610f97be" class="toggle"><li><details open=""><summary>std::string constructor</summary><div style="display:contents" dir="auto"><pre id="bfff1001-1f46-4e49-89b8-6f0225ea1d50" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">std::string delims(1, delim)
+// 1 and delim are all used to initialize the delims 
+// create an object delims of std::string using custructor
+// 1: This argument specifies the number of times to repeat the character.
+// delim: This is a character that will be repeated to form the string.</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="9c0409d2-26df-4845-ac05-6f981d9ec42f" class="toggle"><li><details open=""><summary>std::strtok</summary><div style="display:contents" dir="auto"><pre id="e6e4bbaa-34ef-4142-af61-84e3def86551" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">// C program for splitting a string
+// using strtok()
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+ 
+int main()
+{
+    char str[] = &quot;Geeks-for-Geeks&quot;;
+ 
+    // Returns first token
+    char* token = strtok(str, &quot; - &quot;);
+ 
+    // Keep printing tokens while one of the
+    // delimiters present in str[].
+    while (token != NULL) {
+        printf(&quot; % s\n&quot;, token);
+        token = strtok(NULL, &quot; - &quot;);
+    }
+ 
+    return 0;
+}
+/* 
+returned result:
+	Geeks
+	for
+	Geeks
+*/</code></pre></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="b9ec9878-597e-4546-99dc-25e812e919b7" class="toggle"><li><details open=""><summary>virtual memory </summary><div style="display:contents" dir="auto"><ul id="fd34985c-1ede-4281-93a7-764639fb1607" class="toggle"><li><details open=""><summary>why we care about it </summary><div style="display:contents" dir="auto"><ul id="e65214f2-1946-4b79-9c27-933a80903c11" class="bulleted-list"><li style="list-style-type:disc">To prevent one process from accessing memory that is being used by another process (security)</li></ul></div><div style="display:contents" dir="auto"><ul id="96d1f135-6725-4bb0-bdb9-61086f4e63e7" class="bulleted-list"><li style="list-style-type:disc">Allow a process to use more memory than that present in the machine </li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="e4e3eba5-0122-481e-b2d8-328d43010b1e" class="toggle"><li><details open=""><summary>Terminology</summary><div style="display:contents" dir="auto"><ul id="0423fefe-a775-4ba9-8e78-b3d13d4c32b2" class="bulleted-list"><li style="list-style-type:disc">core: composed register files, ALU, program counter, finite state machine, memory manage unit (which manages memory outside of the core)</li></ul></div><div style="display:contents" dir="auto"><ul id="16370f85-ed00-4d5d-82d3-25d9b7838f5c" class="bulleted-list"><li style="list-style-type:disc">MMU: the memory manage unit (mmu) has two ports: virtual address and physical address. when the core wants to talk with memory, it will send some virtual address to the mmu and the mmu will translate it into physical address </li></ul></div><div style="display:contents" dir="auto"><ul id="5f9e3804-71c9-4a58-9585-65309f648254" class="bulleted-list"><li style="list-style-type:disc">page: a block of memory, 4K is a common size </li></ul></div><div style="display:contents" dir="auto"><ul id="8da04df9-4a7c-4e8f-a4f5-b8aed677f8fc" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="c15341e7-23a4-4ae3-86a7-77f5f0fe4ebd" class="toggle"><li><details open=""><summary>MMU: translate virtual address to physical address dynamically</summary><div style="display:contents" dir="ltr"><figure id="689df11d-418d-462e-8762-332f8a8108f0" class="image"><a href="C++/Untitled%208.png"><img style="width:528px" src="C++/Untitled%208.png"/></a></figure></div><div style="display:contents" dir="auto"><ul id="c8063cc9-1689-417b-aa6e-8fddc3c8cf11" class="bulleted-list"><li style="list-style-type:disc">process 0 and process 1 all have several pages: text(some instructions), data(data you will be used), BSS(), Heap and stack (heap and stack can break the line grow their space as needed). </li></ul></div><div style="display:contents" dir="auto"><ul id="a0f3c96a-d27b-412d-a5ce-789c4f16d260" class="bulleted-list"><li style="list-style-type:disc">In each process, every page has their own rule of assigning virtual address: e.g. from 0000-0000 to FFFF-FFFF</li></ul></div><div style="display:contents" dir="auto"><ul id="ab997a46-f7bb-4e35-8e24-4a273b4c12d9" class="bulleted-list"><li style="list-style-type:disc">all process shares the same physical space. Therefore MMU is responsible to assign available space to each page indicated by virtual address of different process. </li></ul></div><div style="display:contents" dir="auto"><ul id="ecd222fd-ff5b-485d-9e3c-4b5a50e43cb7" class="bulleted-list"><li style="list-style-type:disc">This translation is managed using page table <div style="display:contents" dir="ltr"><table id="6d032c19-ecb8-4d4a-af7f-ba7a0c8bc6f9" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="0916d831-5aa8-416a-93e7-22850da3de7c"><td id="uumd" class="">page index / number</td><td id="f_lR" class="">its corresponding physical address</td></tr></div><div style="display:contents" dir="ltr"><tr id="ecdd2093-5b6a-4cd1-8c4d-1f3376be4771"><td id="uumd" class="">0 (text)</td><td id="f_lR" class="">valid address</td></tr></div><div style="display:contents" dir="ltr"><tr id="a310c325-1cbd-4759-aec1-cc896b133146"><td id="uumd" class="">1 (data)</td><td id="f_lR" class="">valid address</td></tr></div><div style="display:contents" dir="ltr"><tr id="b4bcf361-8887-44f3-97dc-8c4ebbada584"><td id="uumd" class="">2 (bss)</td><td id="f_lR" class="">valid address</td></tr></div><div style="display:contents" dir="ltr"><tr id="6c51d088-6e4e-4a12-a60c-7e87244ed9ae"><td id="uumd" class="">3 (heap)</td><td id="f_lR" class="">valid address</td></tr></div><div style="display:contents" dir="ltr"><tr id="a957ce36-c30e-4e2d-a6cc-ffc57e21d679"><td id="uumd" class="">…  (huge blanks in between)</td><td id="f_lR" class="">xxx (invalid)</td></tr></div><div style="display:contents" dir="ltr"><tr id="d4247ff3-b7dd-40d6-b0ef-d86ba95ae38e"><td id="uumd" class="">FFFFF (stack)</td><td id="f_lR" class=""> valid address</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><ul id="eb58cd0f-946e-4c74-9098-6682b72552cd" class="bulleted-list"><li style="list-style-type:circle">If you try to access invalid part of the physical address, there will occur segmentation fault. segment is a term used similar as pages </li></ul></div><div style="display:contents" dir="auto"><ul id="3ccd83f4-e299-4b0d-b9a9-e100a2737d60" class="bulleted-list"><li style="list-style-type:circle">physical table of different process should be distinct from each other </li></ul></div></li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="9c44b45d-0217-476c-b6d0-1c8451a49fdc" class="toggle"><li><details open=""><summary>Compare →, . , :: in cpp </summary><div style="display:contents" dir="auto"><pre id="905c9b2a-9811-44c5-97c8-c7f6f5433547" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+using namespace std;
+
+class Human {
+private:
+    int age;
+
+public:
+    string name;
+
+    Human(int humanAge, string humanName) 
+         : age(humanAge), name(std::move(humanName)) {}
+
+    void DoSomething() {
+        cout &lt;&lt; age &lt;&lt; endl;
+    }
+
+    static void DisplayAge(const Human&amp; person) {
+        cout &lt;&lt; person.age &lt;&lt; endl;
+    }
+
+    // ...
+};
+
+int main() {
+    // Usage of Dot(.) 
+    Human firstMan(13, &quot;Jim&quot;); // firstMan is an instance of class Human
+    cout &lt;&lt; firstMan.name &lt;&lt; endl; // accessing member attributes
+    firstMan.DoSomething(); // accessing member functions
+
+    // Usage of Pointer Operator (-&gt;)
+    Human* secondMan = new Human(24, &quot;Tom&quot;);
+    cout &lt;&lt; secondMan-&gt;name &lt;&lt; endl; // accessing member attributes
+    secondMan-&gt;DoSomething(); // accessing member functions
+    cout &lt;&lt; (*secondMan).name &lt;&lt; endl; // accessing member attributes
+    (*secondMan).DoSomething(); // accessing member functions
+
+    // Usage of Double Colon (::)
+    Human::DisplayAge(firstMan);
+    firstMan.DisplayAge(firstMan); // ok but not recommended
+    secondMan-&gt;DisplayAge(firstMan); // ok but not recommended
+
+    delete(secondMan);
+
+    return 0;
+}</code></pre></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3afc69ef-6cbf-416e-9277-e4e5408c02de" class="toggle"><li><details open=""><summary>operator overloading </summary><div style="display:contents" dir="auto"><ul id="6de4b54f-8aa3-412f-958d-58571c777993" class="bulleted-list"><li style="list-style-type:disc">the rule: operator keyword (operator) + the operator you want to overloaded + (variables); usually used for overloading self-defined class type<div style="display:contents" dir="auto"><pre id="5c8425e4-2c2f-4c6e-8b54-c763e5bbef94" class="code code-wrap"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">class A{
+	.... 
+}
+
+A operator + (A&amp; object){
+
+	return xxx;
+}</code></pre></div></li></ul></div><div style="display:contents" dir="auto"><ul id="beece725-b12f-4d4a-bbe6-7d4fb059dcd5" class="bulleted-list"><li style="list-style-type:disc">operators that can be overloaded <div style="display:contents" dir="ltr"><figure id="01f29314-ed12-4c84-b33a-f4df45d0af55" class="image"><a href="C++/Untitled%209.png"><img style="width:288px" src="C++/Untitled%209.png"/></a></figure></div></li></ul></div></details></li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
